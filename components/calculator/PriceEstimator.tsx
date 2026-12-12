@@ -130,37 +130,38 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
   }, [calculations, selectedMaterial, selectedMaterialId]);
 
   return (
-    <section id="calculator" className="py-16 sm:py-20 lg:py-24 bg-[#F4F5F7] scroll-mt-16">
+    <section id="calculator" className="py-16 sm:py-20 lg:py-24 bg-[#FAFAF7] border-b border-[#0B132B]/10 scroll-mt-16">
       <div className="site-container">
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 border border-orange-200 text-[#F97316] text-xs font-bold uppercase tracking-wider mb-3">
-            <Calculator className="w-3.5 h-3.5" />
-            <span>Instant Workshop Quotation</span>
+        {/* Swiss Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 mb-10 border-b border-[#0B132B]/15 gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <div className="flex items-center space-x-2.5">
+              <span className="h-[2px] w-6 bg-[#F04446] inline-block" />
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0B132B]">
+                Instant Workshop Quotation
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-heading font-extrabold text-[#0B132B] tracking-[-0.025em]">
+              Printing Price Estimator
+            </h2>
           </div>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-black text-[#151923] tracking-tight">
-            Interactive Printing Price Estimator
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#667085] leading-relaxed">
-            Configure your banner or signage dimensions, select materials and finishing options,
-            and instantly generate an accurate factory estimate with one-click WhatsApp quotation.
+          <p className="text-sm text-slate-600 max-w-md leading-relaxed">
+            Configure dimensions, materials, and finishing options to generate an instant factory estimate for Kadapa orders.
           </p>
         </div>
 
         {/* 2-Column Calculator Body */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 max-w-6xl mx-auto items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Left Column: Material & Options Inputs (7 cols) */}
-          <div className="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-7 border border-[#E5E7EB] shadow-sm space-y-6">
+          <div className="lg:col-span-7 bg-white rounded-xl p-5 sm:p-7 border border-[#0B132B]/12 space-y-6">
             {/* Step 1: Select Material */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#151923] flex items-center gap-1.5">
-                  <span className="w-5 h-5 rounded-full bg-[#151923] text-white flex items-center justify-center text-[10px] font-mono">
-                    1
-                  </span>
-                  Select Material & Printing Type
+                <label className="text-xs font-bold uppercase tracking-wider text-[#0B132B] flex items-center gap-2">
+                  <span className="font-mono text-[#F04446]">01 /</span>
+                  <span>Select Material &amp; Printing Type</span>
                 </label>
-                <span className="text-[11px] text-[#667085]">9 In-House Options</span>
+                <span className="font-mono text-[11px] text-slate-500">9 In-House Options</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -171,27 +172,27 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
                       key={mat.id}
                       type="button"
                       onClick={() => setSelectedMaterialId(mat.id)}
-                      className={`text-left p-3 rounded-xl border transition-all relative flex flex-col justify-between ${
+                      className={`text-left p-3 rounded-lg border transition-all relative flex flex-col justify-between cursor-pointer ${
                         isSelected
-                          ? "bg-orange-50/70 border-[#F97316] ring-1 ring-[#F97316]/50 shadow-xs"
-                          : "bg-white border-[#E5E7EB] hover:bg-[#F4F5F7] hover:border-slate-300"
+                          ? "bg-[#FAFAF7] border-[#F04446] ring-1 ring-[#F04446]/40"
+                          : "bg-white border-[#0B132B]/12 hover:border-[#0B132B]/35"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-1">
-                        <div className="font-heading font-bold text-xs text-[#151923] leading-snug">
+                        <div className="font-heading font-bold text-xs text-[#0B132B] leading-snug">
                           {mat.name.split("(")[0]}
                         </div>
                         {mat.isPopular && (
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-tight bg-[#F97316] text-white shrink-0">
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-[#0B132B] text-[#FFC83D] shrink-0">
                             Popular
                           </span>
                         )}
                       </div>
                       <div className="mt-2 flex items-center justify-between text-[11px]">
-                        <span className="font-telugu text-[#667085] truncate pr-2">
+                        <span className="font-telugu text-slate-500 truncate pr-2">
                           {mat.teluguName}
                         </span>
-                        <span className="font-mono font-bold text-[#151923] shrink-0">
+                        <span className="font-mono font-bold text-[#0B132B] shrink-0">
                           ₹{mat.ratePerSqFt}/sq.ft
                         </span>
                       </div>
@@ -202,15 +203,13 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
             </div>
 
             {/* Step 2: Dimensions (Width x Height) & Popular Presets */}
-            <div className="pt-4 border-t border-[#E5E7EB]">
+            <div className="pt-4 border-t border-[#0B132B]/10">
               <div className="flex items-center justify-between mb-3">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#151923] flex items-center gap-1.5">
-                  <span className="w-5 h-5 rounded-full bg-[#151923] text-white flex items-center justify-center text-[10px] font-mono">
-                    2
-                  </span>
-                  Enter Dimensions (Feet)
+                <label className="text-xs font-bold uppercase tracking-wider text-[#0B132B] flex items-center gap-2">
+                  <span className="font-mono text-[#F04446]">02 /</span>
+                  <span>Enter Dimensions (Feet)</span>
                 </label>
-                <span className="text-[11px] font-mono font-semibold text-[#F97316]">
+                <span className="text-[11px] font-mono font-bold text-[#F04446]">
                   Total: {calculations.areaSqFt} sq. ft.
                 </span>
               </div>
@@ -224,10 +223,10 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
                       key={preset.name}
                       type="button"
                       onClick={() => applyPreset(preset.width, preset.height)}
-                      className={`text-[11px] px-2.5 py-1 rounded-lg border font-medium transition-all ${
+                      className={`text-[11px] px-2.5 py-1 rounded-lg border font-medium transition-colors cursor-pointer ${
                         isActive
-                          ? "bg-[#151923] text-white border-[#151923]"
-                          : "bg-[#F4F5F7] text-slate-700 border-[#E5E7EB] hover:bg-slate-200/80"
+                          ? "bg-[#0B132B] text-white border-[#0B132B]"
+                          : "bg-[#FAFAF7] text-slate-700 border-[#0B132B]/12 hover:border-[#0B132B]/35"
                       }`}
                     >
                       {preset.name} ({preset.width}×{preset.height} ft)
@@ -246,7 +245,7 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
                     <button
                       type="button"
                       onClick={() => setWidth((prev) => Math.max(1, prev - 1))}
-                      className="w-10 h-10 rounded-l-xl bg-[#F4F5F7] border border-r-0 border-[#E5E7EB] text-slate-700 hover:bg-slate-200 flex items-center justify-center font-bold"
+                      className="w-10 h-10 rounded-l-lg bg-[#FAFAF7] border border-r-0 border-[#0B132B]/15 text-[#0B132B] hover:bg-slate-100 flex items-center justify-center font-bold cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
@@ -256,12 +255,12 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
                       max="100"
                       value={width}
                       onChange={(e) => setWidth(Math.max(1, Number(e.target.value) || 1))}
-                      className="w-full h-10 border-y border-[#E5E7EB] text-center font-bold text-sm text-[#151923] focus:outline-none focus:ring-1 focus:ring-[#F97316]"
+                      className="w-full h-10 border-y border-[#0B132B]/15 text-center font-mono font-bold text-sm text-[#0B132B] focus:outline-none focus:ring-1 focus:ring-[#F04446]"
                     />
                     <button
                       type="button"
                       onClick={() => setWidth((prev) => prev + 1)}
-                      className="w-10 h-10 rounded-r-xl bg-[#F4F5F7] border border-l-0 border-[#E5E7EB] text-slate-700 hover:bg-slate-200 flex items-center justify-center font-bold"
+                      className="w-10 h-10 rounded-r-lg bg-[#FAFAF7] border border-l-0 border-[#0B132B]/15 text-[#0B132B] hover:bg-slate-100 flex items-center justify-center font-bold cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -276,7 +275,7 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
                     <button
                       type="button"
                       onClick={() => setHeight((prev) => Math.max(1, prev - 1))}
-                      className="w-10 h-10 rounded-l-xl bg-[#F4F5F7] border border-r-0 border-[#E5E7EB] text-slate-700 hover:bg-slate-200 flex items-center justify-center font-bold"
+                      className="w-10 h-10 rounded-l-lg bg-[#FAFAF7] border border-r-0 border-[#0B132B]/15 text-[#0B132B] hover:bg-slate-100 flex items-center justify-center font-bold cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
@@ -286,12 +285,12 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
                       max="100"
                       value={height}
                       onChange={(e) => setHeight(Math.max(1, Number(e.target.value) || 1))}
-                      className="w-full h-10 border-y border-[#E5E7EB] text-center font-bold text-sm text-[#151923] focus:outline-none focus:ring-1 focus:ring-[#F97316]"
+                      className="w-full h-10 border-y border-[#0B132B]/15 text-center font-mono font-bold text-sm text-[#0B132B] focus:outline-none focus:ring-1 focus:ring-[#F04446]"
                     />
                     <button
                       type="button"
                       onClick={() => setHeight((prev) => prev + 1)}
-                      className="w-10 h-10 rounded-r-xl bg-[#F4F5F7] border border-l-0 border-[#E5E7EB] text-slate-700 hover:bg-slate-200 flex items-center justify-center font-bold"
+                      className="w-10 h-10 rounded-r-lg bg-[#FAFAF7] border border-l-0 border-[#0B132B]/15 text-[#0B132B] hover:bg-slate-100 flex items-center justify-center font-bold cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -301,12 +300,10 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
             </div>
 
             {/* Step 3: Finishing & Fabrication Addons */}
-            <div className="pt-4 border-t border-[#E5E7EB]">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#151923] flex items-center gap-1.5 mb-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#151923] text-white flex items-center justify-center text-[10px] font-mono">
-                  3
-                </span>
-                Finishing & Mounting Options
+            <div className="pt-4 border-t border-[#0B132B]/10">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#0B132B] flex items-center gap-2 mb-2.5">
+                <span className="font-mono text-[#F04446]">03 /</span>
+                <span>Finishing &amp; Mounting Options</span>
               </label>
 
               <div className="space-y-2">
@@ -321,30 +318,30 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
                     <div
                       key={addon.id}
                       onClick={() => toggleAddon(addon.id)}
-                      className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
+                      className={`p-3 rounded-lg border flex items-center justify-between cursor-pointer transition-colors ${
                         isChecked
-                          ? "bg-orange-50/50 border-[#F97316]/60"
-                          : "bg-[#F4F5F7] border-[#E5E7EB] hover:bg-slate-100"
+                          ? "bg-[#FAFAF7] border-[#F04446]"
+                          : "bg-white border-[#0B132B]/12 hover:bg-[#FAFAF7]"
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
                         <div
                           className={`w-4 h-4 rounded flex items-center justify-center border transition-colors ${
                             isChecked
-                              ? "bg-[#F97316] border-[#F97316] text-white"
+                              ? "bg-[#F04446] border-[#F04446] text-white"
                               : "border-slate-400 bg-white"
                           }`}
                         >
                           {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                         </div>
                         <div>
-                          <span className="text-xs font-bold text-[#151923] block leading-tight">
+                          <span className="text-xs font-bold text-[#0B132B] block leading-tight">
                             {addon.name}
                           </span>
-                          <span className="text-[11px] text-[#667085]">{addon.description}</span>
+                          <span className="text-[11px] text-slate-500">{addon.description}</span>
                         </div>
                       </div>
-                      <span className="text-xs font-mono font-bold text-[#151923] shrink-0 ml-2">
+                      <span className="text-xs font-mono font-bold text-[#0B132B] shrink-0 ml-2">
                         {rateLabel}
                       </span>
                     </div>
@@ -354,16 +351,16 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
             </div>
 
             {/* Step 4: Quantity & Reset */}
-            <div className="pt-4 border-t border-[#E5E7EB] flex items-center justify-between">
+            <div className="pt-4 border-t border-[#0B132B]/10 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#151923]">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#0B132B]">
                   Quantity:
                 </label>
                 <div className="flex items-center">
                   <button
                     type="button"
                     onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
-                    className="w-8 h-8 rounded-l-lg bg-[#F4F5F7] border border-r-0 border-[#E5E7EB] text-slate-700 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 rounded-l-lg bg-[#FAFAF7] border border-r-0 border-[#0B132B]/15 text-[#0B132B] hover:bg-slate-100 flex items-center justify-center font-bold cursor-pointer"
                   >
                     <Minus className="w-3 h-3" />
                   </button>
@@ -373,12 +370,12 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
                     max="1000"
                     value={quantity}
                     onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-14 h-8 border-y border-[#E5E7EB] text-center font-bold text-xs text-[#151923] focus:outline-none"
+                    className="w-14 h-8 border-y border-[#0B132B]/15 text-center font-mono font-bold text-xs text-[#0B132B] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setQuantity((prev) => prev + 1)}
-                    className="w-8 h-8 rounded-r-lg bg-[#F4F5F7] border border-l-0 border-[#E5E7EB] text-slate-700 hover:bg-slate-200 flex items-center justify-center font-bold"
+                    className="w-8 h-8 rounded-r-lg bg-[#FAFAF7] border border-l-0 border-[#0B132B]/15 text-[#0B132B] hover:bg-slate-100 flex items-center justify-center font-bold cursor-pointer"
                   >
                     <Plus className="w-3 h-3" />
                   </button>
@@ -388,7 +385,7 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
               <button
                 type="button"
                 onClick={resetCalculator}
-                className="text-xs font-semibold text-[#667085] hover:text-[#151923] flex items-center gap-1 transition-colors"
+                className="text-xs font-semibold text-slate-500 hover:text-[#0B132B] flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <RefreshCw className="w-3 h-3" />
                 <span>Reset</span>
@@ -399,31 +396,30 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
           {/* Right Column: Visual Aspect Preview & Quotation Summary (5 cols) */}
           <div className="lg:col-span-5 space-y-5 sticky top-24">
             {/* Live Aspect Ratio Visual Canvas */}
-            <div className="bg-[#151923] rounded-2xl p-5 border border-slate-800 text-white shadow-xl space-y-4">
-              <div className="flex items-center justify-between text-xs border-b border-slate-800 pb-2.5">
+            <div className="bg-[#0B132B] rounded-xl p-5 border border-white/10 text-white space-y-4">
+              <div className="flex items-center justify-between text-xs border-b border-white/10 pb-2.5">
                 <span className="font-heading font-bold text-slate-200 flex items-center gap-1.5">
-                  <Maximize2 className="w-3.5 h-3.5 text-[#F97316]" />
+                  <Maximize2 className="w-3.5 h-3.5 text-[#FFC83D]" />
                   Live Proportion Preview
                 </span>
-                <span className="font-mono text-emerald-400 font-bold">
+                <span className="font-mono text-[#FFC83D] font-bold">
                   {calculations.width} ft × {calculations.height} ft
                 </span>
               </div>
 
               {/* Dynamic canvas container */}
-              <div className="h-44 w-full bg-slate-950/80 rounded-xl border border-slate-800/80 flex items-center justify-center p-3 overflow-hidden relative">
-                {/* Visual Banner Representation */}
+              <div className="h-44 w-full bg-[#070D1F] rounded-lg border border-white/10 flex items-center justify-center p-3 overflow-hidden relative">
                 <div
-                  className="bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 rounded shadow-lg flex flex-col items-center justify-center text-white font-black text-center p-2 relative transition-all duration-300"
+                  className="bg-[#F04446] border border-white/30 rounded-sm flex flex-col items-center justify-center text-white font-bold text-center p-2 relative transition-all duration-300"
                   style={{
                     width: `${Math.min(95, Math.max(25, (calculations.width / (calculations.width + calculations.height)) * 170))}%`,
                     height: `${Math.min(85, Math.max(25, (calculations.height / (calculations.width + calculations.height)) * 170))}%`,
                   }}
                 >
-                  <span className="text-[10px] sm:text-xs font-heading font-black tracking-tight leading-tight line-clamp-1 drop-shadow">
+                  <span className="text-[10px] sm:text-xs font-heading font-bold tracking-tight leading-tight line-clamp-1">
                     {selectedMaterial.name.split("(")[0]}
                   </span>
-                  <span className="text-[9px] font-mono opacity-90 drop-shadow">
+                  <span className="text-[9px] font-mono opacity-90">
                     {calculations.width}′ × {calculations.height}′
                   </span>
                 </div>
@@ -433,78 +429,76 @@ Please confirm this quotation and advise on artwork preparation and turnaround.`
                 </div>
               </div>
 
-              {/* Material Details Note */}
               <p className="text-[11px] text-slate-400 leading-relaxed">
                 {selectedMaterial.description}
               </p>
             </div>
 
             {/* Price Breakdown & WhatsApp Action Card */}
-            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-[#E5E7EB] shadow-sm space-y-4">
-              <h3 className="font-heading font-bold text-sm text-[#151923] border-b border-[#E5E7EB] pb-2.5">
+            <div className="bg-white rounded-xl p-5 sm:p-6 border border-[#0B132B]/12 space-y-4">
+              <h3 className="font-heading font-bold text-sm text-[#0B132B] border-b border-[#0B132B]/10 pb-2.5">
                 Quotation Breakdown
               </h3>
 
               <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between text-slate-600">
                   <span>Base Area ({calculations.width} × {calculations.height} ft):</span>
-                  <span className="font-mono font-bold text-[#151923]">{calculations.areaSqFt} sq. ft.</span>
+                  <span className="font-mono font-bold text-[#0B132B]">{calculations.areaSqFt} sq. ft.</span>
                 </div>
 
                 <div className="flex items-center justify-between text-slate-600">
                   <span>Material Rate ({selectedMaterial.name.split("(")[0]}):</span>
-                  <span className="font-mono font-bold text-[#151923]">{formatCurrency(calculations.materialCostPerUnit)}</span>
+                  <span className="font-mono font-bold text-[#0B132B]">{formatCurrency(calculations.materialCostPerUnit)}</span>
                 </div>
 
                 {calculations.activeAddonsList.map((addon) => (
                   <div key={addon.name} className="flex items-center justify-between text-slate-600">
                     <span className="truncate pr-2">• {addon.name}:</span>
-                    <span className="font-mono font-bold text-[#151923]">{formatCurrency(addon.cost)}</span>
+                    <span className="font-mono font-bold text-[#0B132B]">{formatCurrency(addon.cost)}</span>
                   </div>
                 ))}
 
-                <div className="flex items-center justify-between text-slate-600 pt-1 border-t border-slate-100">
+                <div className="flex items-center justify-between text-slate-600 pt-1 border-t border-[#0B132B]/10">
                   <span>Per Unit Cost:</span>
-                  <span className="font-mono font-bold text-[#151923]">{formatCurrency(calculations.unitTotal)}</span>
+                  <span className="font-mono font-bold text-[#0B132B]">{formatCurrency(calculations.unitTotal)}</span>
                 </div>
 
                 <div className="flex items-center justify-between text-slate-600">
                   <span>Quantity:</span>
-                  <span className="font-mono font-bold text-[#151923]">× {calculations.quantity}</span>
+                  <span className="font-mono font-bold text-[#0B132B]">× {calculations.quantity}</span>
                 </div>
               </div>
 
               {/* Grand Total Box */}
-              <div className="p-4 rounded-xl bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-200">
+              <div className="p-4 rounded-lg bg-[#FAFAF7] border border-[#0B132B]/15">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-xs uppercase font-bold text-orange-950">
-                    Estimated Workshop Total:
+                  <span className="font-mono text-[11px] uppercase font-bold text-[#0B132B]">
+                    Estimated Total:
                   </span>
                   <div className="text-right">
-                    <div className="text-2xl sm:text-3xl font-heading font-black text-[#F97316]">
+                    <div className="text-2xl sm:text-3xl font-heading font-extrabold text-[#F04446] font-mono">
                       {formatCurrency(calculations.grandTotal)}
                     </div>
                     <span className="text-[10px] text-slate-500 block">
-                      Direct factory rate • No broker fees
+                      Direct workshop rate • No broker fees
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="space-y-2 pt-1">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-gradient-to-r from-[#FF7A00] via-[#FF5500] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white font-black py-3 px-4 rounded-xl shadow-md shadow-orange-950/40 border-t border-amber-200/40 active:scale-95 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm"
+                  className="w-full bg-[#F04446] hover:bg-[#D63335] text-white font-bold py-3 px-4 rounded-lg active:scale-95 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
                   <span>Send Quote on WhatsApp</span>
                 </a>
 
-                <p className="text-[10px] text-center text-[#667085] leading-tight pt-1">
-                  * Instant calculation for Kadapa orders. Heavy quantities qualify for additional bulk volume discounts.
+                <p className="text-[10px] text-center text-slate-500 leading-tight pt-1">
+                  * Instant estimate for Kadapa orders. Bulk quantities qualify for additional volume discounts.
                 </p>
               </div>
             </div>

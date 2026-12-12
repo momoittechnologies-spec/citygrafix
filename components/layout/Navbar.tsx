@@ -18,7 +18,6 @@ import {
   Gift,
   Printer,
   Sparkles,
-  Smartphone,
   Tag,
   CreditCard,
   Image as ImageIcon,
@@ -44,7 +43,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close menus on route change
   useEffect(() => {
     setIsOpen(false);
     setActiveDropdown(null);
@@ -70,8 +68,6 @@ export default function Navbar() {
       href: "/services/outdoor-advertising-hoardings",
       description: "Roadside framed hoardings, street pole kiosks & highway billboards",
       icon: Layers,
-      color: "text-[#F04446]",
-      badge: "Direct Workshop",
     },
     {
       title: "Star Flex & Vinyl Banners",
@@ -79,8 +75,6 @@ export default function Navbar() {
       href: "/services/star-flex-banner-printing-kadapa",
       description: "340+ GSM Star Flex, frontlit, backlit with outdoor UV inks",
       icon: Printer,
-      color: "text-amber-500",
-      badge: "Same-Day",
     },
     {
       title: "Architectural 3D LED Signage",
@@ -88,8 +82,6 @@ export default function Navbar() {
       href: "/services/3d-led-sign-boards-kadapa",
       description: "Laser-cut acrylic channel letters with Samsung IP67 waterproof LEDs",
       icon: Lightbulb,
-      color: "text-[#2255D6]",
-      badge: "3-Yr Guarantee",
     },
     {
       title: "A0 Jumbo Xerox & CAD Plotting",
@@ -97,8 +89,6 @@ export default function Navbar() {
       href: "/services/jumbo-xerox-kadapa",
       description: "Exact 1:100 scale architectural plans & municipal sanction maps",
       icon: FileText,
-      color: "text-emerald-500",
-      badge: "15-Min Delivery",
     },
     {
       title: "Vehicle Branding & Auto Publicity",
@@ -106,8 +96,6 @@ export default function Navbar() {
       href: "/services/auto-publicity-advertising-kadapa",
       description: "Auto hood flex, driver back banners with route tracking in Kadapa",
       icon: Sparkles,
-      color: "text-purple-500",
-      badge: "Turnkey Fleets",
     },
     {
       title: "Commercial Stickers & Sunboards",
@@ -115,95 +103,79 @@ export default function Navbar() {
       href: "/services/vinyl-stickers-sunboard-kadapa",
       description: "Die-cut product labels, 3mm-5mm sunboard displays & foam sheets",
       icon: Tag,
-      color: "text-cyan-500",
-      badge: "Wholesale",
     },
   ];
 
   const productItems = [
     {
       title: "Custom Wall Photo Frames",
-      telugu: "వాల్ ఫోటో ఫ్రేమ్స్",
       href: "/services/personalized-gifts-framing-kadapa",
-      description: "A4 to 24×36 premium synthetic wood frames with matte/gloss sheet",
-      price: "From ₹600 (10% IG Off)",
+      price: "From ₹600",
       icon: ImageIcon,
     },
     {
       title: "Ceramic & Magic Heat Mugs",
-      telugu: "మ్యాజిక్ మగ్స్ & కస్టమ్ కప్స్",
       href: "/services/personalized-gifts-framing-kadapa",
-      description: "Plain white, inner color, heart-handle & black heat-reveal mugs",
       price: "From ₹350",
       icon: Gift,
     },
     {
       title: "Custom T-Shirts & DTF Apparel",
-      telugu: "కస్టమ్ టీ-షర్ట్స్ & క్యాప్స్",
       href: "/services/personalized-gifts-framing-kadapa",
-      description: "Washproof DTF printing for corporate events, schools & birthdays",
       price: "From ₹350",
       icon: Sparkles,
     },
     {
       title: "Photo Pillows & Cushions",
-      telugu: "కస్టమ్ ఫోటో పిల్లోస్",
       href: "/services/personalized-gifts-framing-kadapa",
-      description: "Heart & square satin cushions with fiber filling and vibrant print",
       price: "From ₹450",
       icon: Gift,
     },
     {
-      title: "Visiting Cards & Corporate Stationery",
-      telugu: "విజిటింగ్ కార్డ్స్ & బిల్ బుక్స్",
+      title: "Visiting Cards & Stationery",
       href: "/services/visiting-cards-offset-kadapa",
-      description: "350 GSM matte/velvet cards, spot UV, letterheads & receipt books",
       price: "From ₹600 / 1000",
       icon: CreditCard,
     },
     {
       title: "Official Workshop Rate Card",
-      telugu: "అన్ని ధరల పూర్తి వివరాలు",
       href: "/pricing",
-      description: "Transparent pricing table for all printing, signage & gifting items",
-      price: "Full Rate Card",
+      price: "All Rates",
       icon: Tag,
     },
   ];
 
   return (
     <>
-      {/* 1. Sleek Top Credibility & Direct Contact Bar (Hidden on mobile) */}
+      {/* 1. Sleek Swiss Studio Utility Strip (Desktop only) */}
       <div
-        className={`bg-[#0A1124] text-slate-300 text-xs px-4 border-b border-white/10 hidden md:block transition-all duration-300 overflow-hidden ${
-          scrolled ? "max-h-0 py-0 opacity-0 border-b-0" : "max-h-11 py-2 opacity-100"
+        className={`bg-[#070D1F] text-slate-300 text-[11px] border-b border-white/10 hidden md:block transition-all duration-300 overflow-hidden ${
+          scrolled ? "max-h-0 py-0 opacity-0 border-b-0" : "max-h-10 py-2 opacity-100"
         }`}
       >
         <div className="site-container flex items-center justify-between">
-          {/* Left: Location & Hours */}
-          <div className="flex items-center space-x-6">
-            <span className="flex items-center text-[#FFC83D] font-semibold">
-              <Sparkles className="w-3.5 h-3.5 mr-1.5 text-[#FFC83D]" />
-              Kadapa&apos;s No #1 Printing &amp; Branding Partner
+          <div className="flex items-center space-x-5">
+            <span className="font-mono uppercase tracking-wider text-slate-400">
+              Kadapa • Est. 2014
             </span>
+            <span className="text-white/20">/</span>
             <span className="flex items-center text-slate-300">
-              <MapPin className="w-3.5 h-3.5 mr-1 text-[#F04446]" />
-              Opp. Tirumala Hospital, Kadapa
+              <MapPin className="w-3 h-3 mr-1.5 text-[#F04446]" />
+              Opp. Tirumala Hospital, 7 Roads Circle
             </span>
+            <span className="text-white/20">/</span>
             <span className="flex items-center text-slate-300">
-              <Clock className="w-3.5 h-3.5 mr-1 text-cyan-400" />
+              <Clock className="w-3 h-3 mr-1.5 text-[#FFC83D]" />
               Open 7 Days • 09:30 AM – 09:30 PM
             </span>
           </div>
 
-          {/* Right: Direct Desk Phone & WhatsApp */}
           <div className="flex items-center space-x-4">
-            <span className="text-slate-400">Direct Workshop Desk:</span>
             <a
               href={BUSINESS_DATA.contacts.primaryOrders.callUrl}
-              className="text-white hover:text-[#FFC83D] font-bold flex items-center transition-colors"
+              className="text-white hover:text-[#FFC83D] font-semibold flex items-center transition-colors"
             >
-              <Phone className="w-3 h-3 mr-1 text-emerald-400" />
+              <Phone className="w-3 h-3 mr-1.5 text-slate-400" />
               {BUSINESS_DATA.contacts.primaryOrders.displayNumber}
             </a>
             <span className="text-white/20">|</span>
@@ -211,26 +183,26 @@ export default function Navbar() {
               href={getWhatsAppLink("Hello City Grafix, I want to inquire about printing services in Kadapa.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-emerald-400 hover:text-emerald-300 font-bold flex items-center transition-colors"
+              className="text-slate-200 hover:text-white font-semibold flex items-center transition-colors"
             >
-              <MessageCircle className="w-3.5 h-3.5 mr-1 fill-emerald-400/20" />
-              WhatsApp Orders
+              <MessageCircle className="w-3 h-3 mr-1.5 text-[#F04446]" />
+              WhatsApp Desk
             </a>
           </div>
         </div>
       </div>
 
-      {/* 2. Main Sticky Navbar */}
+      {/* 2. Main Editorial Navigation Header */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-[#101B38]/95 backdrop-blur-md shadow-xl border-b border-white/10 py-2 sm:py-2.5"
-            : "bg-[#101B38] border-b border-white/10 py-2.5 sm:py-3.5"
+            ? "bg-[#0B132B]/95 backdrop-blur-xl shadow-lg border-b border-white/10 py-2"
+            : "bg-[#0B132B] border-b border-white/10 py-2.5 sm:py-3"
         }`}
       >
         <div className="site-container flex items-center justify-between">
           {/* Official Brand Logo */}
-          <Link href="/" className="flex items-center group py-0.5" aria-label="City Grafix Homepage">
+          <Link href="/" className="flex items-center group py-0.5 shrink-0" aria-label="City Grafix Homepage">
             <BrandLogo
               variant="horizontal"
               size="md"
@@ -239,11 +211,11 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
+          <nav className="hidden lg:flex items-center space-x-1">
             <Link
               href="/"
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
-                pathname === "/" ? "text-[#FFC83D] bg-white/10 shadow-sm" : "text-slate-200 hover:text-white hover:bg-white/5"
+              className={`px-3 py-2 rounded-lg text-[13px] font-semibold tracking-tight transition-colors ${
+                pathname === "/" ? "text-[#FFC83D]" : "text-slate-200 hover:text-white"
               }`}
             >
               Home
@@ -257,57 +229,49 @@ export default function Navbar() {
             >
               <Link
                 href="/services"
-                className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all flex items-center space-x-1 ${
+                className={`px-3 py-2 rounded-lg text-[13px] font-semibold tracking-tight transition-colors flex items-center space-x-1 ${
                   pathname.startsWith("/services")
-                    ? "text-[#FFC83D] bg-white/10 shadow-sm"
-                    : "text-slate-200 hover:text-white hover:bg-white/5"
+                    ? "text-[#FFC83D]"
+                    : "text-slate-200 hover:text-white"
                 }`}
               >
                 <span>Services</span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeDropdown === "services" ? "rotate-180 text-[#FFC83D]" : ""
                   }`}
                 />
               </Link>
 
-              {/* Services Mega Dropdown */}
               {activeDropdown === "services" && (
-                <div className="absolute top-full -left-20 xl:-left-10 pt-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                  <div className="w-[780px] bg-white rounded-2xl shadow-2xl border border-slate-200 ring-1 ring-slate-900/10 overflow-hidden text-slate-900">
-                    <div className="bg-slate-50 px-6 py-2.5 border-b border-slate-100 flex items-center justify-between text-xs">
-                      <span className="font-bold uppercase tracking-wider text-slate-700">
-                        In-House Printing &amp; Fabrication Verticals
+                <div className="absolute top-full -left-16 pt-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                  <div className="w-[700px] bg-[#FAFAF7] rounded-xl shadow-2xl border border-[#0B132B]/15 overflow-hidden text-[#0B132B]">
+                    <div className="bg-white px-5 py-3 border-b border-[#0B132B]/10 flex items-center justify-between text-xs">
+                      <span className="font-mono uppercase tracking-wider text-slate-500">
+                        In-House Printing &amp; Fabrication
                       </span>
                       <Link
                         href="/services"
-                        className="font-bold text-[#2255D6] hover:underline flex items-center space-x-1"
+                        className="font-bold text-[#F04446] hover:underline flex items-center space-x-1"
                       >
-                        <span>View All Services</span>
+                        <span>All 12 Services</span>
                         <ArrowRight className="w-3 h-3" />
                       </Link>
                     </div>
-                    <div className="p-4 grid grid-cols-2 gap-2">
+                    <div className="p-3 grid grid-cols-2 gap-1.5">
                       {serviceItems.map((item) => (
                         <Link
                           key={item.title}
                           href={item.href}
-                          className="p-3 rounded-xl hover:bg-slate-50 transition-colors flex items-start space-x-3 group"
+                          className="p-3 rounded-lg hover:bg-white border border-transparent hover:border-[#0B132B]/10 transition-all flex items-start space-x-3 group"
                         >
-                          <div className={`p-2.5 rounded-lg bg-slate-100 group-hover:bg-slate-200 transition-colors ${item.color}`}>
-                            <item.icon className="w-5 h-5" />
+                          <div className="p-2 rounded-lg bg-[#0B132B]/5 text-[#0B132B] group-hover:bg-[#F04446] group-hover:text-white transition-colors shrink-0">
+                            <item.icon className="w-4 h-4" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between">
-                              <h4 className="text-sm font-bold text-slate-900 group-hover:text-[#2255D6] transition-colors truncate">
-                                {item.title}
-                              </h4>
-                              {item.badge && (
-                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
-                                  {item.badge}
-                                </span>
-                              )}
-                            </div>
+                            <h4 className="text-[13px] font-bold text-[#0B132B] group-hover:text-[#F04446] transition-colors truncate">
+                              {item.title}
+                            </h4>
                             <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
                               {item.description}
                             </p>
@@ -328,53 +292,50 @@ export default function Navbar() {
             >
               <Link
                 href="/pricing"
-                className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all flex items-center space-x-1 ${
+                className={`px-3 py-2 rounded-lg text-[13px] font-semibold tracking-tight transition-colors flex items-center space-x-1 ${
                   pathname === "/pricing"
-                    ? "text-[#FFC83D] bg-white/10 shadow-sm"
-                    : "text-slate-200 hover:text-white hover:bg-white/5"
+                    ? "text-[#FFC83D]"
+                    : "text-slate-200 hover:text-white"
                 }`}
               >
                 <span>Products</span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeDropdown === "products" ? "rotate-180 text-[#FFC83D]" : ""
                   }`}
                 />
               </Link>
 
-              {/* Products Dropdown Menu */}
               {activeDropdown === "products" && (
-                <div className="absolute top-full -left-10 pt-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                  <div className="w-[640px] bg-white rounded-2xl shadow-2xl border border-slate-200 ring-1 ring-slate-900/10 overflow-hidden text-slate-900">
-                    <div className="bg-slate-50 px-6 py-2.5 border-b border-slate-100 flex items-center justify-between text-xs">
-                      <span className="font-bold uppercase tracking-wider text-slate-700">
-                        Popular Gifting &amp; Commercial Products
+                <div className="absolute top-full -left-10 pt-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                  <div className="w-[560px] bg-[#FAFAF7] rounded-xl shadow-2xl border border-[#0B132B]/15 overflow-hidden text-[#0B132B]">
+                    <div className="bg-white px-5 py-3 border-b border-[#0B132B]/10 flex items-center justify-between text-xs">
+                      <span className="font-mono uppercase tracking-wider text-slate-500">
+                        Custom Gifting &amp; Commercial Print
                       </span>
                       <Link
                         href="/pricing"
-                        className="font-bold text-[#2255D6] hover:underline flex items-center space-x-1"
+                        className="font-bold text-[#F04446] hover:underline flex items-center space-x-1"
                       >
-                        <span>Full Price Rate Card</span>
+                        <span>Full Rate Card</span>
                         <ArrowRight className="w-3 h-3" />
                       </Link>
                     </div>
-                    <div className="p-4 grid grid-cols-2 gap-2">
+                    <div className="p-3 grid grid-cols-2 gap-1.5">
                       {productItems.map((item) => (
                         <Link
                           key={item.title}
                           href={item.href}
-                          className="p-3 rounded-xl hover:bg-slate-50 transition-colors flex items-start space-x-3 group"
+                          className="p-3 rounded-lg hover:bg-white border border-transparent hover:border-[#0B132B]/10 transition-all flex items-center space-x-3 group"
                         >
-                          <div className="p-2 rounded-lg bg-amber-50 text-amber-600 group-hover:bg-amber-100 transition-colors">
+                          <div className="p-2 rounded-lg bg-[#0B132B]/5 text-[#0B132B] group-hover:bg-[#F04446] group-hover:text-white transition-colors shrink-0">
                             <item.icon className="w-4 h-4" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between">
-                              <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#2255D6] transition-colors truncate">
-                                {item.title}
-                              </h4>
-                            </div>
-                            <span className="text-[10px] text-[#F04446] font-bold block mt-0.5">
+                            <h4 className="text-[12.5px] font-bold text-[#0B132B] group-hover:text-[#F04446] transition-colors truncate">
+                              {item.title}
+                            </h4>
+                            <span className="text-[11px] font-mono text-slate-500 block">
                               {item.price}
                             </span>
                           </div>
@@ -388,10 +349,8 @@ export default function Navbar() {
 
             <Link
               href="/our-work"
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
-                pathname === "/our-work"
-                  ? "text-[#FFC83D] bg-white/10 shadow-sm"
-                  : "text-slate-200 hover:text-white hover:bg-white/5"
+              className={`px-3 py-2 rounded-lg text-[13px] font-semibold tracking-tight transition-colors ${
+                pathname === "/our-work" ? "text-[#FFC83D]" : "text-slate-200 hover:text-white"
               }`}
             >
               Portfolio
@@ -399,10 +358,8 @@ export default function Navbar() {
 
             <Link
               href="/pricing"
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
-                pathname === "/pricing"
-                  ? "text-[#FFC83D] bg-white/10 shadow-sm"
-                  : "text-slate-200 hover:text-white hover:bg-white/5"
+              className={`px-3 py-2 rounded-lg text-[13px] font-semibold tracking-tight transition-colors ${
+                pathname === "/pricing" ? "text-[#FFC83D]" : "text-slate-200 hover:text-white"
               }`}
             >
               Pricing
@@ -410,10 +367,8 @@ export default function Navbar() {
 
             <Link
               href="/about"
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
-                pathname === "/about"
-                  ? "text-[#FFC83D] bg-white/10 shadow-sm"
-                  : "text-slate-200 hover:text-white hover:bg-white/5"
+              className={`px-3 py-2 rounded-lg text-[13px] font-semibold tracking-tight transition-colors ${
+                pathname === "/about" ? "text-[#FFC83D]" : "text-slate-200 hover:text-white"
               }`}
             >
               About
@@ -421,62 +376,43 @@ export default function Navbar() {
 
             <Link
               href="/contact"
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
-                pathname === "/contact"
-                  ? "text-[#FFC83D] bg-white/10 shadow-sm"
-                  : "text-slate-200 hover:text-white hover:bg-white/5"
+              className={`px-3 py-2 rounded-lg text-[13px] font-semibold tracking-tight transition-colors ${
+                pathname === "/contact" ? "text-[#FFC83D]" : "text-slate-200 hover:text-white"
               }`}
             >
               Contact
             </Link>
           </nav>
 
-          {/* Right Header Action Buttons */}
-          <div className="hidden lg:flex items-center space-x-2.5">
-            {/* Install App Trigger */}
-            <button
-              type="button"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("citygrafix-install-app"));
-                }
-              }}
-              className="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-2.5 rounded-xl border border-white/15 transition-all flex items-center space-x-1.5 cursor-pointer active:scale-95"
-              title="Install City Grafix Web App"
-            >
-              <Smartphone className="w-3.5 h-3.5 text-amber-400" />
-              <span>Install App</span>
-            </button>
-
-            {/* Quick Call */}
+          {/* Right Desktop CTAs */}
+          <div className="hidden lg:flex items-center space-x-3">
             <a
               href={BUSINESS_DATA.contacts.primaryOrders.callUrl}
-              className="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl border border-white/15 transition-all flex items-center space-x-1.5"
+              className="text-slate-200 hover:text-white text-[13px] font-semibold px-3 py-2 rounded-lg border border-white/15 hover:border-white/30 transition-colors flex items-center space-x-1.5"
             >
               <Phone className="w-3.5 h-3.5 text-[#FFC83D]" />
               <span>Call Desk</span>
             </a>
 
-            {/* Primary Get Quote CTA Button */}
             <a
               href={getWhatsAppLink("Hello City Grafix, I want to get a quotation for printing in Kadapa.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#F04446] hover:bg-[#d9383a] text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-md hover:shadow-[#F04446]/25 transition-all flex items-center space-x-1.5 active:scale-95 group"
+              className="bg-[#F04446] hover:bg-[#D63335] text-white text-[13px] font-bold px-4 py-2 rounded-lg transition-all flex items-center space-x-1.5 active:scale-95 group"
             >
               <MessageCircle className="w-3.5 h-3.5 fill-white" />
               <span>Get Quote</span>
-              <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>
 
-          {/* Mobile Quick Action Buttons & Menu Trigger */}
+          {/* Mobile Quick Actions & Menu Trigger */}
           <div className="flex items-center space-x-2 lg:hidden">
             <a
               href={getWhatsAppLink("Hello City Grafix, I would like to inquire about printing services.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-600 text-white p-2 rounded-xl text-xs flex items-center"
+              className="bg-[#F04446] hover:bg-[#D63335] text-white p-2 rounded-lg flex items-center transition-colors"
               aria-label="WhatsApp"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
@@ -484,7 +420,7 @@ export default function Navbar() {
 
             <a
               href={BUSINESS_DATA.contacts.primaryOrders.callUrl}
-              className="bg-white/10 text-white p-2 rounded-xl text-xs flex items-center border border-white/15"
+              className="bg-white/10 text-white p-2 rounded-lg flex items-center border border-white/15"
               aria-label="Call"
             >
               <Phone className="w-4 h-4 text-[#FFC83D]" />
@@ -492,35 +428,35 @@ export default function Navbar() {
 
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-white p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors border border-white/15"
+              className="text-white p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors border border-white/15"
               aria-label="Toggle navigation menu"
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Slide-down Navigation Drawer */}
         {isOpen && (
-          <div className="lg:hidden bg-[#101B38] border-b border-white/15 px-4 pt-3 pb-6 max-h-[85vh] overflow-y-auto animate-in slide-in-from-top-4 duration-300 shadow-2xl">
+          <div className="lg:hidden bg-[#0B132B] border-t border-white/10 px-4 pt-3 pb-6 max-h-[85vh] overflow-y-auto shadow-2xl">
             <nav className="flex flex-col space-y-1">
               <Link
                 href="/"
-                className="px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/10"
+                className="px-3 py-3 rounded-lg text-sm font-bold text-white hover:bg-white/10"
               >
                 Home
               </Link>
 
               {/* Mobile Services Accordion */}
               <div className="flex flex-col">
-                <div className="flex items-center justify-between px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/10">
+                <div className="flex items-center justify-between px-3 py-3 rounded-lg text-sm font-bold text-white hover:bg-white/10">
                   <Link href="/services" className="flex-1">
                     Services
                   </Link>
                   <button
                     type="button"
                     onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                    className="p-1 text-[#FFC83D] bg-white/10 rounded-lg text-xs"
+                    className="p-1 text-[#FFC83D] bg-white/10 rounded-md"
                     aria-label="Toggle Services list"
                   >
                     <ChevronDown
@@ -531,7 +467,7 @@ export default function Navbar() {
                   </button>
                 </div>
                 {mobileServicesOpen && (
-                  <div className="pl-4 pr-2 py-2 space-y-1 bg-white/5 rounded-2xl my-1 border border-white/10">
+                  <div className="pl-3 pr-2 py-2 space-y-1 bg-white/5 rounded-xl my-1 border border-white/10">
                     {serviceItems.map((item) => (
                       <Link
                         key={item.title}
@@ -548,14 +484,14 @@ export default function Navbar() {
 
               {/* Mobile Products Accordion */}
               <div className="flex flex-col">
-                <div className="flex items-center justify-between px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/10">
+                <div className="flex items-center justify-between px-3 py-3 rounded-lg text-sm font-bold text-white hover:bg-white/10">
                   <Link href="/pricing" className="flex-1">
                     Products &amp; Gifts
                   </Link>
                   <button
                     type="button"
                     onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
-                    className="p-1 text-[#FFC83D] bg-white/10 rounded-lg text-xs"
+                    className="p-1 text-[#FFC83D] bg-white/10 rounded-md"
                     aria-label="Toggle Products list"
                   >
                     <ChevronDown
@@ -566,7 +502,7 @@ export default function Navbar() {
                   </button>
                 </div>
                 {mobileProductsOpen && (
-                  <div className="pl-4 pr-2 py-2 space-y-1 bg-white/5 rounded-2xl my-1 border border-white/10">
+                  <div className="pl-3 pr-2 py-2 space-y-1 bg-white/5 rounded-xl my-1 border border-white/10">
                     {productItems.map((item) => (
                       <Link
                         key={item.title}
@@ -574,62 +510,43 @@ export default function Navbar() {
                         className="block p-2 text-xs text-slate-200 hover:text-white hover:bg-white/10 rounded-lg font-medium"
                       >
                         <div className="font-bold text-white">{item.title}</div>
-                        <div className="text-[10px] text-emerald-400">{item.price}</div>
+                        <div className="text-[10px] font-mono text-[#FFC83D]">{item.price}</div>
                       </Link>
                     ))}
                   </div>
                 )}
               </div>
 
-              <Link
-                href="/our-work"
-                className="px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/10"
-              >
+              <Link href="/our-work" className="px-3 py-3 rounded-lg text-sm font-bold text-white hover:bg-white/10">
                 Portfolio
               </Link>
-
-              <Link
-                href="/pricing"
-                className="px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/10"
-              >
+              <Link href="/pricing" className="px-3 py-3 rounded-lg text-sm font-bold text-white hover:bg-white/10">
                 Pricing &amp; Rates
               </Link>
-
-              <Link
-                href="/about"
-                className="px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/10"
-              >
+              <Link href="/about" className="px-3 py-3 rounded-lg text-sm font-bold text-white hover:bg-white/10">
                 About Us
               </Link>
-
-              <Link
-                href="/contact"
-                className="px-4 py-3 rounded-xl text-base font-bold text-white hover:bg-white/10"
-              >
+              <Link href="/contact" className="px-3 py-3 rounded-lg text-sm font-bold text-white hover:bg-white/10">
                 Contact
               </Link>
             </nav>
 
-            {/* Mobile Drawer Bottom CTAs */}
-            <div className="pt-4 mt-4 border-t border-white/15 space-y-2.5">
+            <div className="pt-4 mt-4 border-t border-white/10 space-y-2.5">
               <a
                 href={getWhatsAppLink("Hello City Grafix, I want to get a quotation for printing in Kadapa.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-gradient-to-r from-[#FF7A00] via-[#FF5500] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white font-black py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2 shadow-[0_8px_25px_rgba(255,106,0,0.5)] border-t border-amber-200/50 border-b border-orange-950/60 text-sm active:scale-95 transition-all group"
+                className="w-full bg-[#F04446] hover:bg-[#D63335] text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-sm active:scale-95 transition-all"
               >
-                <div className="relative">
-                  <MessageCircle className="w-4 h-4 fill-white" />
-                  <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-300 animate-ping" />
-                </div>
+                <MessageCircle className="w-4 h-4 fill-white" />
                 <span>Get Instant WhatsApp Quote</span>
               </a>
 
               <a
                 href={BUSINESS_DATA.contacts.primaryOrders.callUrl}
-                className="w-full bg-white/10 hover:bg-white/15 text-white font-bold py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2 border border-white/15 backdrop-blur-md text-sm active:scale-95 transition-all"
+                className="w-full bg-white/10 hover:bg-white/15 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center space-x-2 border border-white/15 text-sm transition-all"
               >
-                <Phone className="w-4 h-4 text-amber-400" />
+                <Phone className="w-4 h-4 text-[#FFC83D]" />
                 <span>Call Desk: {BUSINESS_DATA.contacts.primaryOrders.displayNumber}</span>
               </a>
             </div>

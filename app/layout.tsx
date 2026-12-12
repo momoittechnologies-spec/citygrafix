@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Manrope, Plus_Jakarta_Sans, Noto_Sans_Telugu } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -20,6 +20,13 @@ const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-brand",
+  display: "swap",
+});
+
+const notoTelugu = Noto_Sans_Telugu({
+  subsets: ["telugu"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-telugu",
   display: "swap",
 });
 import Navbar from "@/components/layout/Navbar";
@@ -180,7 +187,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable} ${manrope.variable} ${plusJakarta.variable}`}>
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${manrope.variable} ${plusJakarta.variable} ${notoTelugu.variable}`}>
       <head>
         {/* Structured Data Schema */}
         <script
@@ -190,7 +197,7 @@ export default function RootLayout({
         {/* Analytics Placeholders */}
         {/* Google Tag Manager / GA4 placeholder: <!-- Google tag (gtag.js) - G-XXXXXXXXXX --> */}
       </head>
-      <body className="min-h-screen flex flex-col font-sans bg-white text-[#151923] antialiased">
+      <body className="min-h-screen flex flex-col font-sans bg-[#FAFAF7] text-[#0B132B] antialiased">
         <PwaRegister />
         <Navbar />
         <main className="flex-grow">{children}</main>

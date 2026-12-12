@@ -10,6 +10,7 @@ import PortfolioSection from "@/components/home/PortfolioSection";
 import PriceHighlights from "@/components/home/PriceHighlights";
 import PriceEstimator from "@/components/calculator/PriceEstimator";
 import OrderSteps from "@/components/home/OrderSteps";
+import EmiFinanceSection from "@/components/home/EmiFinanceSection";
 import ReviewSection from "@/components/home/ReviewSection";
 import LocationContact from "@/components/home/LocationContact";
 
@@ -71,7 +72,10 @@ export default function HomePage() {
       {/* 10. Simple 4-Step Order Flow */}
       <OrderSteps />
 
-      {/* 11. Genuine Customer Testimonials & Reviews */}
+      {/* 11. Easy EMI Services Showcase */}
+      <EmiFinanceSection compact />
+
+      {/* 12. Genuine Customer Testimonials & Reviews */}
       <ReviewSection />
 
       {/* 12. Workshop Location & Contact Form */}

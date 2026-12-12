@@ -20,7 +20,19 @@ import {
   FileCheck,
   Layers,
   Sparkles,
+  Wrench,
 } from "lucide-react";
+
+const LED_SIGNBOARD_SERVICES = [
+  "Custom LED Sign Board Designing",
+  "LED Name Boards",
+  "LED Letters & 3D Acrylic Letters",
+  "Glow Sign Boards",
+  "Shop & Showroom Sign Boards",
+  "Indoor & Outdoor LED Displays",
+  "LED Board Repair & Maintenance",
+  "Power Supply & Module Servicing",
+];
 
 interface Props {
   service: ServiceItem;
@@ -189,7 +201,7 @@ export default function ServiceDetailView({ service }: Props) {
                     href={getWhatsAppLink(service.whatsappMessage, service.recommendedLine)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-gradient-to-r from-[#FF7A00] via-[#FF5500] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white font-black px-6 py-3.5 rounded-2xl shadow-lg shadow-orange-950/40 hover:shadow-orange-600/40 border-t border-amber-200/50 border-b border-orange-950/60 transition-all flex items-center space-x-2 text-sm active:scale-95 group"
+                    className="bg-[#F04446] hover:bg-[#D63335] text-white font-bold px-6 py-3.5 rounded-lg transition-colors flex items-center space-x-2 text-sm active:scale-95 group"
                   >
                     <MessageCircle className="w-4 h-4 fill-white" />
                     <span>WhatsApp Inquiry</span>
@@ -306,7 +318,7 @@ export default function ServiceDetailView({ service }: Props) {
                               className="object-contain p-2 hover:scale-105 transition-transform duration-500"
                               sizes="(max-width: 768px) 100vw, 400px"
                             />
-                            <div className="absolute top-3 left-3 bg-[#151923]/90 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-md border border-white/10 shadow-sm">
+                            <div className="absolute top-3 left-3 bg-[#0B132B]/90 backdrop-blur-sm text-white text-xs font-mono font-bold px-2.5 py-1 rounded border border-white/10">
                               {item.price}
                             </div>
                             <div className="absolute top-3 right-3 bg-emerald-700/90 backdrop-blur-sm text-white text-[11px] font-semibold px-2 py-1 rounded-md flex items-center gap-1 border border-white/10 shadow-sm">
@@ -349,7 +361,7 @@ export default function ServiceDetailView({ service }: Props) {
                             )}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-full bg-gradient-to-r from-[#FF7A00] via-[#FF5500] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white font-black py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md shadow-orange-950/30 border-t border-amber-200/40 transition-all active:scale-95"
+                            className="w-full bg-[#F04446] hover:bg-[#D63335] text-white font-bold py-2.5 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition-colors active:scale-95"
                           >
                             <MessageCircle className="w-4 h-4 fill-white" />
                             <span>Order on WhatsApp</span>
@@ -394,6 +406,101 @@ export default function ServiceDetailView({ service }: Props) {
                   </div>
                 </div>
               </section>
+
+              {/* Dedicated Custom LED Sign Boards & Repair Showcase */}
+              {service.id === "3d-led-sign-boards-kadapa" && (
+                <section className="bg-[#0B132B] text-white rounded-xl p-6 sm:p-8 border border-white/10">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                    <div className="lg:col-span-7 space-y-5">
+                      <div className="space-y-2">
+                        <div className="flex items-center space-x-2.5">
+                          <span className="h-[2px] w-6 bg-[#FFC83D] inline-block" />
+                          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFC83D]">
+                            Custom LED Sign Boards • Design &amp; Repair
+                          </span>
+                        </div>
+                        <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-white tracking-tight leading-tight">
+                          Light Up Your Business With Our Creative LED Sign Boards
+                        </h2>
+                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                          We specialize in designing, manufacturing, and repairing all types of LED sign boards across Kadapa—from architectural 3D storefront letters to urgent board repairs.
+                        </p>
+                      </div>
+
+                      {/* 8 Services Grid */}
+                      <div>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400 block mb-2.5">
+                          Our Complete LED Sign Board Services
+                        </span>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {LED_SIGNBOARD_SERVICES.map((item) => (
+                            <div
+                              key={item}
+                              className="flex items-center space-x-2 p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-200"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#FFC83D] shrink-0" />
+                              <span>{item}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Repair Highlight Strip */}
+                      <div className="p-4 rounded-lg bg-white/[0.05] border border-[#F04446]/40 space-y-1.5">
+                        <div className="flex items-center space-x-2 text-xs sm:text-sm font-heading font-bold text-white">
+                          <Wrench className="w-4 h-4 text-[#F04446] shrink-0" />
+                          <span>WE REPAIR ALL TYPES OF LED SIGN BOARDS</span>
+                        </div>
+                        <p className="text-xs text-slate-300 leading-relaxed">
+                          All Leading LED Module Brands &amp; Signboard Styles – Expert repair for flickering letters, dead power supplies (SMPS), moisture damage, and acrylic face replacements.
+                        </p>
+                      </div>
+
+                      {/* Direct Verified Contact Actions */}
+                      <div className="flex flex-wrap gap-3 pt-1">
+                        <a
+                          href={getWhatsAppLink(
+                            "Hello City Grafix, I need assistance with Custom LED Sign Boards / LED Board Repair in Kadapa.",
+                            "signage"
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bg-[#F04446] hover:bg-[#D63335] text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-colors flex items-center space-x-1.5"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5 fill-white" />
+                          <span>WhatsApp Signage Desk</span>
+                        </a>
+                        <a
+                          href={BUSINESS_DATA.contacts.signageStructural.callUrl}
+                          className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-4 py-2.5 rounded-lg border border-white/20 transition-colors flex items-center space-x-1.5"
+                        >
+                          <Phone className="w-3.5 h-3.5 text-[#FFC83D]" />
+                          <span>Call: {BUSINESS_DATA.contacts.signageStructural.displayNumber}</span>
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Right Column: Visual Poster */}
+                    <div className="lg:col-span-5">
+                      <div className="bg-[#070D1F] border border-white/15 rounded-xl overflow-hidden max-w-sm mx-auto lg:max-w-none">
+                        <div className="relative aspect-[3/4] w-full">
+                          <Image
+                            src="/images/custom-led-sign-boards-repair.webp"
+                            alt="3D backlit LED channel letter storefront installation and LED module repair & testing workbench at City Grafix Kadapa"
+                            fill
+                            className="object-cover object-center"
+                            sizes="(max-width: 1024px) 100vw, 35vw"
+                          />
+                        </div>
+                        <div className="p-3 border-t border-white/10 text-[11px] font-mono text-slate-300 flex items-center justify-between">
+                          <span>Orders: 72878 67584</span>
+                          <span className="text-[#FFC83D]">Signage: 95817 64937</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              )}
 
               {/* Visual Showcase Gallery (if multiple images provided) */}
               {service.galleryImages && service.galleryImages.length > 1 && (
@@ -525,7 +632,7 @@ export default function ServiceDetailView({ service }: Props) {
                     href={getWhatsAppLink(service.whatsappMessage, service.recommendedLine)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-gradient-to-r from-[#FF7A00] via-[#FF5500] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white font-black py-3 px-4 rounded-xl shadow-md shadow-orange-950/40 border-t border-amber-200/40 transition-all flex items-center justify-center space-x-2 text-xs active:scale-95"
+                    className="w-full bg-[#F04446] hover:bg-[#D63335] text-white font-bold py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2 text-xs active:scale-95"
                   >
                     <MessageCircle className="w-4 h-4 fill-white" />
                     <span>WhatsApp Quotation</span>

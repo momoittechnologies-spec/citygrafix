@@ -398,9 +398,9 @@ export default function ServiceWordCloud() {
                     key={tab.key}
                     type="button"
                     onClick={() => setActiveFilter(tab.key)}
-                    className={`text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl transition-all cursor-pointer whitespace-nowrap active:scale-95 ${
+                    className={`text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap active:scale-95 ${
                       isSelected
-                        ? "bg-gradient-to-r from-[#FF7A00] to-[#E63900] text-white shadow-md shadow-orange-950/50 border-t border-amber-200/40"
+                        ? "bg-[#F04446] text-white"
                         : "bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 border border-white/10"
                     }`}
                   >

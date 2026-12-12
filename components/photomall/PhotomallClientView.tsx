@@ -205,7 +205,7 @@ export default function PhotomallClientView() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
             <button
               onClick={() => setIsPinModalOpen(true)}
-              className="bg-gradient-to-r from-[#FF7A00] via-[#FF5500] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg shadow-orange-950/40 border-t border-amber-200/50 flex items-center space-x-2 transition-all active:scale-95 cursor-pointer"
+              className="bg-[#F04446] hover:bg-[#D63335] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-lg flex items-center space-x-2 transition-colors active:scale-95 cursor-pointer"
             >
               <Lock className="w-4 h-4" />
               <span>Enter Event Passcode (PIN)</span>
@@ -286,9 +286,9 @@ export default function PhotomallClientView() {
                       setActiveCategory(cat.key);
                       setSelectedSubEvent("All");
                     }}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
+                    className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors flex items-center space-x-1.5 cursor-pointer whitespace-nowrap active:scale-95 ${
                       isSelected
-                        ? "bg-gradient-to-r from-[#FF7A00] to-[#E63900] text-white shadow-md shadow-orange-950/50 border-t border-amber-200/40"
+                        ? "bg-[#F04446] text-white"
                         : "bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 border border-white/10"
                     }`}
                   >
@@ -551,7 +551,7 @@ export default function PhotomallClientView() {
                 }`}
               >
                 {pkg.popular && (
-                  <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-[#FF7A00] to-[#E63900] text-white text-[11px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow-md">
+                  <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#F04446] text-white text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full shadow-md">
                     Most Popular Choice
                   </div>
                 )}
@@ -601,9 +601,9 @@ export default function PhotomallClientView() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center space-x-2 transition-all ${
+                    className={`w-full py-2.5 px-4 rounded-lg text-xs font-bold flex items-center justify-center space-x-2 transition-colors ${
                       isSelected
-                        ? "bg-gradient-to-r from-[#FF7A00] to-[#E63900] text-white shadow-md shadow-orange-950/40"
+                        ? "bg-[#F04446] hover:bg-[#D63335] text-white"
                         : "bg-white/10 hover:bg-white/15 text-white"
                     }`}
                   >
@@ -774,7 +774,7 @@ export default function PhotomallClientView() {
                 href={generateWhatsAppSelectionUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 sm:flex-none bg-gradient-to-r from-[#FF7A00] via-[#FF5500] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-lg shadow-orange-950/40 border-t border-amber-200/50 flex items-center justify-center space-x-1.5 active:scale-95 transition-all"
+                className="flex-1 sm:flex-none bg-[#F04446] hover:bg-[#D63335] text-white font-bold text-xs py-2.5 px-4 rounded-lg flex items-center justify-center space-x-1.5 active:scale-95 transition-colors"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
                 <span>Send to WhatsApp ({selectedPhotoIds.length})</span>
@@ -845,7 +845,7 @@ export default function PhotomallClientView() {
               <div className="flex items-center space-x-2 pt-2">
                 <button
                   type="submit"
-                  className="flex-1 bg-gradient-to-r from-[#FF7A00] to-[#E63900] text-white font-bold py-3 rounded-xl shadow-md text-xs sm:text-sm active:scale-95 transition-all cursor-pointer"
+                  className="flex-1 bg-[#F04446] hover:bg-[#D63335] text-white font-bold py-3 rounded-lg text-xs sm:text-sm active:scale-95 transition-colors cursor-pointer"
                 >
                   Unlock Album
                 </button>
@@ -960,7 +960,7 @@ export default function PhotomallClientView() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-gradient-to-r from-[#FF7A00] to-[#E63900] text-white font-bold px-4 py-2 rounded-xl flex items-center space-x-1.5"
+                  className="bg-[#F04446] hover:bg-[#D63335] text-white font-bold px-4 py-2 rounded-lg flex items-center space-x-1.5 transition-colors"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Order Print / Frame</span>

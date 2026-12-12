@@ -232,7 +232,7 @@ export default function PricingPage() {
                 placeholder="Search Mugs, Badges, Frames, Pillows..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#F97316] bg-slate-50"
+                className="w-full pl-9 pr-4 py-2.5 text-xs rounded-lg border border-[#0B132B]/15 focus:outline-none focus:ring-2 focus:ring-[#F04446] bg-[#FAFAF7]"
               />
               {searchTerm && (
                 <button
@@ -246,15 +246,15 @@ export default function PricingPage() {
           </div>
 
           {/* Category Tabs */}
-          <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap gap-2 pt-2 border-t border-[#0B132B]/10">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   activeTab === tab.id
-                    ? "bg-[#151923] text-white shadow-sm"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    ? "bg-[#0B132B] text-white"
+                    : "bg-[#FAFAF7] text-slate-700 border border-[#0B132B]/12 hover:border-[#0B132B]/35"
                 }`}
               >
                 {tab.label}
@@ -263,19 +263,19 @@ export default function PricingPage() {
           </div>
         </div>
 
-        {/* Visual Product Flyers Grid (Uncropped Square Display) */}
+        {/* Visual Product Flyers Grid */}
         {filteredCards.length > 0 && (
           <section className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-xl sm:text-2xl font-heading font-black text-[#151923]">
-                  Product Visual Showcase & Flyers
+                <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-[#0B132B]">
+                  Product Visual Showcase &amp; Flyers
                 </h3>
-                <p className="text-xs sm:text-sm text-[#667085]">
+                <p className="text-xs sm:text-sm text-slate-600">
                   Click any flyer to inspect full size, color options, and pricing details.
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#F97316] bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
+              <span className="font-mono text-xs font-bold text-[#F04446] bg-[#FAFAF7] border border-[#0B132B]/12 px-3 py-1 rounded-lg">
                 {filteredCards.length} Products Available
               </span>
             </div>
@@ -284,11 +284,10 @@ export default function PricingPage() {
               {filteredCards.map((card, idx) => (
                 <div
                   key={card.id}
-                  className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-white rounded-xl overflow-hidden border border-[#0B132B]/12 hover:border-[#0B132B]/35 transition-all duration-300 flex flex-col justify-between group"
                 >
-                  {/* Image container: Uncropped Aspect Square with object-contain */}
                   <div
-                    className="relative aspect-square w-full overflow-hidden bg-slate-50 border-b border-slate-100 flex items-center justify-center p-2 cursor-pointer group/img"
+                    className="relative aspect-square w-full overflow-hidden bg-[#FAFAF7] border-b border-[#0B132B]/10 flex items-center justify-center p-2 cursor-pointer group/img"
                     onClick={() =>
                       setSelectedImage({
                         src: card.image,
@@ -307,32 +306,29 @@ export default function PricingPage() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
 
-                    {/* Floating Badges */}
-                    <div className="absolute top-3 left-3 bg-[#151923]/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-bold text-white border border-white/10 shadow-sm">
+                    <div className="absolute top-3 left-3 bg-[#0B132B]/90 backdrop-blur-md px-2.5 py-1 rounded text-[10px] font-bold text-white border border-white/10">
                       {card.badge}
                     </div>
 
-                    <div className="absolute bottom-2.5 right-3 bg-black/70 backdrop-blur-md px-2 py-0.5 rounded text-[10px] text-white font-mono flex items-center space-x-1">
-                      <Clock className="w-3 h-3 text-emerald-400" />
+                    <div className="absolute bottom-2.5 right-3 bg-[#0B132B]/85 backdrop-blur-md px-2 py-0.5 rounded text-[10px] text-white font-mono flex items-center space-x-1">
+                      <Clock className="w-3 h-3 text-[#FFC83D]" />
                       <span>{card.turnaround}</span>
                     </div>
 
-                    {/* Hover Prompt */}
-                    <div className="absolute inset-0 bg-slate-950/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                      <span className="bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center space-x-1.5">
-                        <ZoomIn className="w-3.5 h-3.5 text-[#F97316]" />
+                    <div className="absolute inset-0 bg-[#0B132B]/25 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                      <span className="bg-white text-[#0B132B] text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center space-x-1.5">
+                        <ZoomIn className="w-3.5 h-3.5 text-[#F04446]" />
                         <span>View Full Flyer</span>
                       </span>
                     </div>
                   </div>
 
-                  {/* Card Details */}
                   <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
                     <div>
-                      <h4 className="text-sm sm:text-base font-heading font-black text-[#151923] group-hover:text-[#F97316] transition-colors line-clamp-1">
+                      <h4 className="text-sm sm:text-base font-heading font-bold text-[#0B132B] group-hover:text-[#F04446] transition-colors line-clamp-1">
                         {card.name}
                       </h4>
-                      <span className="text-[11px] text-slate-500 font-medium block mt-0.5">
+                      <span className="text-[11px] text-slate-400 font-medium block mt-0.5">
                         {card.telugu}
                       </span>
                       <p className="text-[11px] text-slate-600 mt-2 line-clamp-2 leading-relaxed">
@@ -340,10 +336,10 @@ export default function PricingPage() {
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-100 space-y-3">
+                    <div className="pt-3 border-t border-[#0B132B]/10 space-y-3">
                       <div className="flex items-baseline justify-between">
                         <div>
-                          <span className="text-xl sm:text-2xl font-black text-[#151923] font-mono">
+                          <span className="text-xl sm:text-2xl font-extrabold text-[#0B132B] font-mono">
                             {card.rate}
                           </span>
                           <span className="text-[10px] text-slate-500 block">
@@ -356,7 +352,7 @@ export default function PricingPage() {
                         href={getWhatsAppLink(card.whatsappMessage)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full bg-[#10B981] hover:bg-[#059669] text-white text-xs font-bold py-2.5 px-3 rounded-xl transition-colors flex items-center justify-center space-x-1.5 shadow-sm active:scale-95"
+                        className="w-full bg-[#F04446] hover:bg-[#D63335] text-white text-xs font-bold py-2.5 px-3 rounded-lg transition-colors flex items-center justify-center space-x-1.5 active:scale-95"
                       >
                         <MessageCircle className="w-3.5 h-3.5 fill-white" />
                         <span>Order on WhatsApp</span>
@@ -371,9 +367,9 @@ export default function PricingPage() {
 
         {/* Detailed Rate Tables */}
         <section className="space-y-4">
-          <div className="border-b border-slate-200 pb-2">
-            <h3 className="text-xl sm:text-2xl font-heading font-black text-[#151923]">
-              Detailed Size & Specifications Rate Tables
+          <div className="border-b border-[#0B132B]/15 pb-2">
+            <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-[#0B132B]">
+              Detailed Size &amp; Specifications Rate Tables
             </h3>
             <p className="text-xs sm:text-sm text-[#667085]">
               Full workshop breakdown with sizes, minimum orders, and finishing add-ons.
@@ -462,24 +458,21 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* Commercial Printing Direct Quotation & Bajaj Finance Easy EMI Banner */}
-        <div className="bg-gradient-to-br from-brand-navy via-[#0A192F] to-slate-950 rounded-2xl p-6 sm:p-8 text-white border border-white/10 shadow-xl space-y-6">
+        {/* Commercial Printing Direct Quotation & Easy EMI Banner */}
+        <div className="bg-[#0B132B] rounded-xl p-6 sm:p-8 text-white border border-white/10 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center space-x-1.5 bg-brand-red text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                  <span>Commercial & Industrial Printing</span>
-                </span>
-                <span className="inline-flex items-center space-x-1.5 bg-amber-400 text-slate-950 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
-                  <span>First Time in India • 0% EMI</span>
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="flex items-center space-x-2.5">
+                <span className="h-[2px] w-6 bg-[#FFC83D] inline-block" />
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFC83D]">
+                  Commercial Printing • Easy EMI Services
                 </span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-white tracking-tight">
                 Looking for Star Flex, 3D LED Signage, Jumbo Xerox or Visiting Cards?
               </h3>
               <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                Commercial advertising and engineering blueprints are custom manufactured to your required dimensions, materials, and quantities.
-                <strong className="text-white"> Now available on Easy Installments:</strong> Pay comfortably in monthly EMIs with Bajaj Finance!
+                Get your printing and signage needs fulfilled at City Grafix with easy EMI services. Conveniently pay monthly while accessing top-quality digital printing in Kadapa.
               </p>
             </div>
 
@@ -490,38 +483,38 @@ export default function PricingPage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-md flex items-center space-x-2"
+                className="bg-[#F04446] hover:bg-[#D63335] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-lg transition-colors flex items-center space-x-2"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
                 <span>WhatsApp Commercial Quote</span>
               </a>
               <Link
                 href="/emi-finance"
-                className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm px-4 py-3 rounded-xl transition-all shadow-md flex items-center space-x-1.5"
+                className="bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-lg border border-white/20 transition-colors flex items-center space-x-1.5"
               >
-                <span>Check 0% EMI Details</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Explore Easy EMI</span>
+                <ArrowRight className="w-4 h-4 text-[#FFC83D]" />
               </Link>
             </div>
           </div>
 
           {/* Quick Bajaj Finance Feature Strip */}
           <div className="pt-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-              <div className="text-xs text-slate-400 font-semibold uppercase">Instant Credit</div>
-              <div className="text-sm sm:text-base font-black text-white mt-0.5">₹5,000 – ₹50,000</div>
+            <div className="p-3 rounded-lg bg-white/5 border border-white/10">
+              <div className="font-mono text-[10px] text-slate-400 font-semibold uppercase">Instant Credit</div>
+              <div className="text-sm sm:text-base font-extrabold text-white mt-0.5">₹5,000 – ₹50,000</div>
             </div>
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-              <div className="text-xs text-slate-400 font-semibold uppercase">Down Payment</div>
-              <div className="text-sm sm:text-base font-black text-emerald-400 mt-0.5">From Just ₹1,000</div>
+            <div className="p-3 rounded-lg bg-white/5 border border-white/10">
+              <div className="font-mono text-[10px] text-slate-400 font-semibold uppercase">Down Payment</div>
+              <div className="text-sm sm:text-base font-extrabold text-[#FFC83D] mt-0.5">From ₹1,000*</div>
             </div>
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-              <div className="text-xs text-slate-400 font-semibold uppercase">Interest Charges</div>
-              <div className="text-sm sm:text-base font-black text-amber-400 mt-0.5">0% No Interest*</div>
+            <div className="p-3 rounded-lg bg-white/5 border border-white/10">
+              <div className="font-mono text-[10px] text-slate-400 font-semibold uppercase">Payment Plans</div>
+              <div className="text-sm sm:text-base font-extrabold text-white mt-0.5">Monthly EMIs</div>
             </div>
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-              <div className="text-xs text-slate-400 font-semibold uppercase">Finance Partner</div>
-              <div className="text-sm sm:text-base font-black text-cyan-400 mt-0.5">Bajaj Finance</div>
+            <div className="p-3 rounded-lg bg-white/5 border border-white/10">
+              <div className="font-mono text-[10px] text-slate-400 font-semibold uppercase">Finance Partner</div>
+              <div className="text-sm sm:text-base font-extrabold text-white mt-0.5">Bajaj Finance</div>
             </div>
           </div>
         </div>

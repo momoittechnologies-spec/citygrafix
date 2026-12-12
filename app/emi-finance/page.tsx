@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import EmiFinanceSection from "@/components/home/EmiFinanceSection";
 
 export const metadata: Metadata = {
-  title: "Easy EMI with Bajaj Finance | City Grafix Kadapa",
+  title: "Easy EMI Services for Printing & Signage | City Grafix Kadapa",
   description:
-    "Finance your commercial flex printing, 3D acrylic LED signboards, and storefront branding on easy monthly installments with Bajaj Finance at City Grafix Kadapa.",
+    "Get your printing and signage needs fulfilled at City Grafix with easy EMI services. Conveniently pay monthly while accessing top-quality digital printing, Star Flex banners, and 3D LED signage in Kadapa.",
   alternates: {
     canonical: "https://www.citygrafix.in/emi-finance",
   },
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function EmiFinancePage() {
   return (
-    <div className="min-h-screen bg-[#101B38]">
+    <div className="min-h-screen bg-[#0B132B]">
       <EmiFinanceSection />
     </div>
   );

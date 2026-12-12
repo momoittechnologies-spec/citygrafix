@@ -539,16 +539,16 @@ export const CORE_SERVICES: ServiceItem[] = [
     teluguTitle: "3D అక్రిలిక్ ఎల్ఈడీ బోర్డ్స్ & లైటింగ్ సైన్ బోర్డులు",
     category: "Architectural Signage",
     categorySlug: "3d-led-signage",
-    shortDescription: "Elite architectural storefront signage. Custom CNC laser-cut cast acrylic channel letters, aluminum returns, Samsung/Osram IP67 waterproof LED modules.",
-    fullDescription: "Transform your storefront into a landmark. City Grafix is Kadapa's dedicated fabricator of custom 3D acrylic LED channel letters and illuminated commercial signage. Built with CNC laser precision, imported cast acrylic faces, anti-rust MS tubular steel frameworks, and IP67 waterproof LED modules, every board undergoes a rigorous 48-hour electrical burn-in test before installation.",
+    shortDescription: "Light up your business with custom LED sign boards in Kadapa. We specialize in designing, manufacturing, and repairing all types of LED sign boards, 3D acrylic letters, glow sign boards, and showroom displays.",
+    fullDescription: "Light up your business with our creative LED sign boards. City Grafix is Kadapa's dedicated specialist in designing, manufacturing, and repairing all types of LED sign boards—from custom LED name boards, 3D acrylic letters, and glow sign boards to full shop & showroom signages and indoor/outdoor LED displays. We also provide expert LED board repair and maintenance across leading module brands and sign styles, backed by 48-hour electrical burn-in testing.",
     targetAudience: ["Doctors & Clinics", "Pharmacies", "Retail & Fashion Showrooms", "Jewellery Stores", "Corporate Offices & Restaurants"],
     specs: [
-      "Custom CNC laser-cut cast acrylic letters (3mm / 5mm face)",
-      "Solid aluminum / acrylic returns in front-lit, halo back-lit, or neon styles",
-      "Energy-efficient Samsung/Osram IP67 waterproof LED modules",
-      "Anti-rust powder coated MS tubular steel framework",
-      "48-hour continuous electrical burn-in testing before mounting",
-      "3-Year structural & lighting durability guarantee",
+      "Custom LED Sign Board Designing & Architectural 3D Letter Mockups",
+      "LED Name Boards, LED Letters & CNC Laser-Cut 3D Cast Acrylic Letters",
+      "Backlit Glow Sign Boards, Shop & Showroom Sign Boards",
+      "Indoor & Outdoor LED Displays with Samsung/Osram IP67 Waterproof Modules",
+      "Expert LED Board Repair & Maintenance (Power Supply, Driver & Module Replacement)",
+      "48-hour continuous electrical burn-in testing & 3-Year durability assurance",
     ],
     turnaround: "2 to 4 Days (Includes 48-hr electrical testing)",
     startingPrice: "Custom Quotation",
@@ -563,8 +563,12 @@ export const CORE_SERVICES: ServiceItem[] = [
     ],
     faqs: [
       {
+        question: "Do you repair existing or damaged LED sign boards in Kadapa?",
+        answer: "Yes! We repair all types of LED sign boards across leading LED module brands and signboard styles—including flickering or dead LED letters, SMPS power supply failure, water damage, dim acrylic faces, and glow sign board rewiring.",
+      },
+      {
         question: "Can I pay for 3D LED Sign Boards in easy installments or EMIs?",
-        answer: "Yes! City Grafix is officially available on Bajaj Finance. You can get instant credit from ₹5,000 to ₹50,000 with down payment starting from just ₹1,000 and 0% interest charges. Pay in comfortable monthly EMIs while getting your signboard installed immediately.",
+        answer: "Yes! City Grafix is officially available on Bajaj Finance. You can get instant credit from ₹5,000 to ₹50,000 with down payment starting from ₹1,000 and convenient monthly EMIs while getting your signboard installed immediately.",
       },
       {
         question: "How is the price calculated for 3D acrylic letters?",

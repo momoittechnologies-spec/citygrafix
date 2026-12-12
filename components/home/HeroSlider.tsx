@@ -10,11 +10,6 @@ import {
   MessageCircle,
   Pause,
   Play,
-  Sparkles,
-  Layers,
-  Lightbulb,
-  FileText,
-  Gift,
 } from "lucide-react";
 import { getWhatsAppLink } from "@/data/business";
 
@@ -22,8 +17,8 @@ interface SlideData {
   id: string;
   category: string;
   headline: string;
-  highlightWords?: string[];
   description: string;
+  specNote: string;
   primaryCta: {
     label: string;
     href: string;
@@ -37,8 +32,6 @@ interface SlideData {
   desktopImage: string;
   mobileImage: string;
   alt: string;
-  badge?: string;
-  icon: React.ElementType;
 }
 
 const SLIDES: SlideData[] = [
@@ -46,11 +39,11 @@ const SLIDES: SlideData[] = [
     id: "brand-intro",
     category: "CITY GRAFIX • KADAPA",
     headline: "Big Ideas. Bold Prints. Made in Kadapa.",
-    highlightWords: ["Bold Prints.", "Made in Kadapa."],
     description:
-      "Your complete destination for professional printing, signage, outdoor advertising and personalized creations with direct workshop pricing.",
+      "Commercial printing, outdoor hoardings, 3D acrylic signage, A0 CAD plotting, and personalized gifting—crafted in-house since 2014.",
+    specNote: "Direct In-House Workshop • Opp. Tirumala Hospital",
     primaryCta: {
-      label: "Explore Our Services",
+      label: "Explore Services",
       href: "/services",
     },
     secondaryCta: {
@@ -61,18 +54,16 @@ const SLIDES: SlideData[] = [
     desktopImage: "/images/hero-slider/slide-1-brand-intro.webp",
     mobileImage: "/images/hero-slider/slide-1-brand-intro-mobile.webp",
     alt: "Commercial wide-format roll printing machine actively printing vivid banner output at City Grafix Kadapa",
-    badge: "Direct In-House Workshop • Since 2014",
-    icon: Sparkles,
   },
   {
     id: "outdoor-advertising",
     category: "OUTDOOR ADVERTISING",
     headline: "Make Your Brand Impossible to Miss.",
-    highlightWords: ["Impossible to Miss."],
     description:
-      "Roadside hoardings, highway billboards, pole kiosks and outdoor advertising displays fabricated directly in our Kadapa workshop.",
+      "Roadside framed hoardings, highway billboards, and double-sided street pole kiosks built with heavy-gauge MS structures.",
+    specNote: "340+ GSM Star Flex • Custom Steel Fabrication",
     primaryCta: {
-      label: "Explore Outdoor Advertising",
+      label: "Explore Outdoor",
       href: "/services/outdoor-advertising-hoardings",
     },
     secondaryCta: {
@@ -83,18 +74,16 @@ const SLIDES: SlideData[] = [
     desktopImage: "/images/hero-slider/slide-2-outdoor-hoardings.webp",
     mobileImage: "/images/hero-slider/slide-2-outdoor-hoardings-mobile.webp",
     alt: "Roadside framed hoarding and street pole kiosk outdoor advertising displays in Kadapa",
-    badge: "Framed Hoardings • Pole Kiosks • Billboards",
-    icon: Layers,
   },
   {
     id: "3d-led-signboards",
-    category: "PREMIUM SIGNAGE",
+    category: "ARCHITECTURAL SIGNAGE",
     headline: "Make Your Business Shine.",
-    highlightWords: ["Shine."],
     description:
-      "Premium 3D acrylic letters, illuminated signboards and eye-catching storefront branding with Samsung IP67 waterproof LEDs.",
+      "Laser-cut 3D acrylic channel letters, halo backlit boards, and storefront fascia engineered with Samsung IP67 waterproof LEDs.",
+    specNote: "3-Year LED Warranty • CNC Laser Precision",
     primaryCta: {
-      label: "Explore LED Signboards",
+      label: "Explore LED Signage",
       href: "/services/3d-led-sign-boards-kadapa",
     },
     secondaryCta: {
@@ -105,18 +94,16 @@ const SLIDES: SlideData[] = [
     desktopImage: "/images/hero-slider/slide-3-led-signboards.webp",
     mobileImage: "/images/hero-slider/slide-3-led-signboards-mobile.webp",
     alt: "Architectural 3D acrylic laser-cut LED signboards illuminated on commercial storefront",
-    badge: "3-Year LED Assurance • Samsung IP67 Modules",
-    icon: Lightbulb,
   },
   {
     id: "cad-jumbo-xerox",
     category: "ENGINEERING PRINTING",
     headline: "Precision Printing for Every Plan.",
-    highlightWords: ["Every Plan."],
     description:
-      "Professional large-format CAD plotting, engineering drawings, architectural plans and A0-A4 Jumbo Xerox while you wait.",
+      "High-speed A0–A4 CAD blueprint plotting, municipal sanction maps, and engineering drawings printed to exact 1:100 scale.",
+    specNote: "15-Minute Turnaround • Zero Line Blur",
     primaryCta: {
-      label: "Explore CAD Printing",
+      label: "Explore CAD Plotting",
       href: "/services/jumbo-xerox-kadapa",
     },
     secondaryCta: {
@@ -127,18 +114,16 @@ const SLIDES: SlideData[] = [
     desktopImage: "/images/hero-slider/slide-4-cad-plotting.webp",
     mobileImage: "/images/hero-slider/slide-4-cad-plotting-mobile.webp",
     alt: "Professional large-format plotter printing architectural engineering blueprint drawings",
-    badge: "15-Minute Turnaround • Exact 1:100 Scale Plotting",
-    icon: FileText,
   },
   {
     id: "personalized-gifts",
-    category: "CUSTOM GIFTS & MERCHANDISE",
+    category: "CUSTOM GIFTS & FRAMING",
     headline: "Personalized Gifts. Lasting Memories.",
-    highlightWords: ["Lasting Memories."],
     description:
-      "Beautiful photo frames, custom magic mugs, printed T-shirts, cushions and personalized keepsakes crafted with care.",
+      "Gallery-grade wall photo frames, heat-reveal magic mugs, DTF printed apparel, and satin photo cushions crafted the same day.",
+    specNote: "Same-Day Dispatch • 10% Off for Instagram Followers",
     primaryCta: {
-      label: "Explore Personalized Gifts",
+      label: "Explore Custom Gifts",
       href: "/services/personalized-gifts-framing-kadapa",
     },
     secondaryCta: {
@@ -149,12 +134,10 @@ const SLIDES: SlideData[] = [
     desktopImage: "/images/hero-slider/slide-5-personalized-gifts.webp",
     mobileImage: "/images/hero-slider/slide-5-personalized-gifts-mobile.webp",
     alt: "Curated collection of custom wall photo frames, ceramic mugs, photo cushions, and DTF printed gifts",
-    badge: "Flat 10% Off with Instagram Follow • Same-Day Dispatch",
-    icon: Gift,
   },
 ];
 
-const AUTOPLAY_INTERVAL = 6500; // 6.5 seconds
+const AUTOPLAY_INTERVAL = 6500;
 
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
@@ -165,7 +148,6 @@ export default function HeroSlider() {
   const containerRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Check reduced motion preference
   useEffect(() => {
     if (typeof window !== "undefined") {
       const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -176,7 +158,6 @@ export default function HeroSlider() {
     }
   }, []);
 
-  // Navigation handlers
   const goToNext = useCallback(() => {
     setCurrent((prev) => (prev + 1) % SLIDES.length);
   }, []);
@@ -189,7 +170,6 @@ export default function HeroSlider() {
     setCurrent(index);
   };
 
-  // Autoplay management
   useEffect(() => {
     if (isPaused || prefersReducedMotion) {
       if (timerRef.current) clearInterval(timerRef.current);
@@ -205,20 +185,14 @@ export default function HeroSlider() {
     };
   }, [isPaused, prefersReducedMotion, goToNext]);
 
-  // Pause when browser tab is inactive / hidden
   useEffect(() => {
     const handleVisibilityChange = () => {
-      if (document.hidden) {
-        setIsPaused(true);
-      } else {
-        setIsPaused(false);
-      }
+      setIsPaused(document.hidden);
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
     return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, []);
 
-  // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") {
       e.preventDefault();
@@ -229,31 +203,22 @@ export default function HeroSlider() {
     }
   };
 
-  // Touch swipe handling
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStart(e.touches[0].clientX);
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
     if (touchStart === null) return;
-    const touchEnd = e.changedTouches[0].clientX;
-    const diff = touchStart - touchEnd;
-
-    // Minimum swipe distance threshold 40px
-    if (diff > 40) {
-      goToNext();
-    } else if (diff < -40) {
-      goToPrev();
-    }
+    const diff = touchStart - e.changedTouches[0].clientX;
+    if (diff > 40) goToNext();
+    else if (diff < -40) goToPrev();
     setTouchStart(null);
   };
-
-  const currentSlide = SLIDES[current];
 
   return (
     <section
       ref={containerRef}
-      className="relative w-full bg-[#101B38] text-white overflow-hidden select-none focus:outline-none"
+      className="relative w-full bg-[#0B132B] text-white overflow-hidden select-none focus:outline-none"
       aria-roledescription="carousel"
       aria-label="City Grafix Commercial Printing & Signage Showcase"
       onKeyDown={handleKeyDown}
@@ -265,9 +230,7 @@ export default function HeroSlider() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Viewport Container with Responsive Professional Heights */}
-      <div className="relative w-full h-[520px] sm:h-[580px] md:h-[640px] lg:h-[700px] xl:h-[720px]">
-        {/* Slides Layer */}
+      <div className="relative w-full h-[500px] sm:h-[560px] md:h-[620px] lg:h-[680px]">
         {SLIDES.map((slide, index) => {
           const isActive = index === current;
           return (
@@ -277,12 +240,12 @@ export default function HeroSlider() {
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${SLIDES.length}: ${slide.headline}`}
               aria-hidden={!isActive}
-              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
                 isActive ? "opacity-100 z-10 pointer-events-auto" : "opacity-0 z-0 pointer-events-none"
               }`}
             >
               {/* Desktop Photographic Background */}
-              <div className="hidden sm:block absolute inset-0">
+              <div className="hidden sm:block absolute inset-0 overflow-hidden">
                 <Image
                   src={slide.desktopImage}
                   alt={slide.alt}
@@ -290,12 +253,14 @@ export default function HeroSlider() {
                   priority={index === 0}
                   loading={index === 0 ? "eager" : "lazy"}
                   sizes="100vw"
-                  className="object-cover object-right md:object-center transform scale-100 transition-transform duration-7000 ease-out"
+                  className={`object-cover object-right md:object-center transition-transform ease-out ${
+                    isActive && !prefersReducedMotion ? "scale-100 duration-[6500ms]" : "scale-105 duration-700"
+                  }`}
                 />
               </div>
 
               {/* Mobile Dedicated Portrait Crop Background */}
-              <div className="block sm:hidden absolute inset-0">
+              <div className="block sm:hidden absolute inset-0 overflow-hidden">
                 <Image
                   src={slide.mobileImage}
                   alt={slide.alt}
@@ -307,181 +272,164 @@ export default function HeroSlider() {
                 />
               </div>
 
-              {/* Master Photographic Overlay - Left Navy Vignette for Crystal Clear Text Readability */}
+              {/* Editorial Directional Scrim */}
               <div
                 className="absolute inset-0 pointer-events-none"
                 style={{
                   background:
-                    "linear-gradient(90deg, rgba(16,27,56,0.96) 0%, rgba(16,27,56,0.88) 35%, rgba(16,27,56,0.45) 65%, rgba(16,27,56,0.2) 100%)",
+                    "linear-gradient(90deg, rgba(11,19,43,0.94) 0%, rgba(11,19,43,0.82) 38%, rgba(11,19,43,0.36) 68%, rgba(11,19,43,0.12) 100%)",
                 }}
               />
-              {/* Additional Top & Bottom Subtle Shading for Integration with Navbar */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#101B38] via-transparent to-[#101B38]/60 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/90 via-transparent to-[#0B132B]/40 pointer-events-none" />
 
-              {/* Slide Content Box */}
-              <div className="site-container h-full relative z-20 flex items-center">
-                <div className="max-w-2xl xl:max-w-3xl space-y-4 sm:space-y-5 lg:space-y-6 pt-4 sm:pt-0">
-                  {/* Category Eyebrow Pill */}
-                  <div className="inline-flex items-center space-x-2 bg-white/10 border border-white/20 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-md">
-                    <slide.icon className="w-3.5 h-3.5 text-[#FFC83D]" />
-                    <span className="text-xs sm:text-xs font-black tracking-widest uppercase text-[#FFC83D]">
+              {/* Editorial Content Container */}
+              <div className="site-container h-full relative z-20 flex items-center pb-12 sm:pb-8">
+                <div className="max-w-2xl xl:max-w-3xl space-y-4 sm:space-y-5">
+                  {/* Swiss Hairline Eyebrow */}
+                  <div className="flex items-center space-x-3">
+                    <span className="h-[2px] w-7 bg-[#F04446] inline-block shrink-0" />
+                    <span className="font-mono text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#FFC83D]">
                       {slide.category}
                     </span>
                   </div>
 
-                  {/* Large Cinematic Headline */}
-                  <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] drop-shadow-lg text-white">
+                  {/* Editorial Display Headline */}
+                  <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-heading font-extrabold tracking-[-0.025em] leading-[1.05] text-white">
                     {slide.headline}
                   </h1>
 
-                  {/* Supporting Description */}
-                  <p className="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl font-medium drop-shadow-md">
+                  {/* Concise Lead Copy */}
+                  <p className="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl font-normal">
                     {slide.description}
                   </p>
 
-                  {/* Operational Badge */}
-                  {slide.badge && (
-                    <div className="pt-0.5">
-                      <span className="inline-block text-[11px] sm:text-xs text-slate-300 font-semibold bg-[#101B38]/70 border border-white/15 px-3 py-1 rounded-lg backdrop-blur-sm">
-                        ✓ {slide.badge}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Call-to-Action Buttons */}
-                  <div className="pt-2 sm:pt-3 flex flex-wrap items-center gap-3 sm:gap-4">
-                    {/* Primary CTA */}
+                  {/* Primary + Secondary CTAs */}
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
                     {slide.primaryCta.isWhatsApp ? (
                       <a
                         href={slide.primaryCta.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bg-[#F04446] hover:bg-[#d9383a] text-white font-bold text-sm sm:text-base px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl shadow-lg hover:shadow-[#F04446]/30 transition-all transform active:scale-95 flex items-center space-x-2 group"
+                        className="bg-[#F04446] hover:bg-[#D63335] text-white font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-lg transition-all active:scale-95 flex items-center space-x-2 group"
                       >
                         <MessageCircle className="w-4 h-4 fill-white" />
                         <span>{slide.primaryCta.label}</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </a>
                     ) : (
                       <Link
                         href={slide.primaryCta.href}
-                        className="bg-[#F04446] hover:bg-[#d9383a] text-white font-bold text-sm sm:text-base px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl shadow-lg hover:shadow-[#F04446]/30 transition-all transform active:scale-95 flex items-center space-x-2 group"
+                        className="bg-[#F04446] hover:bg-[#D63335] text-white font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-lg transition-all active:scale-95 flex items-center space-x-2 group"
                       >
                         <span>{slide.primaryCta.label}</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </Link>
                     )}
 
-                    {/* Secondary CTA */}
-                    {slide.secondaryCta && (
-                      slide.secondaryCta.isWhatsApp ? (
+                    {slide.secondaryCta &&
+                      (slide.secondaryCta.isWhatsApp ? (
                         <a
                           href={slide.secondaryCta.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm sm:text-base px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-white/20 backdrop-blur-md transition-all flex items-center space-x-2 active:scale-95"
+                          className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm px-5 py-3 sm:py-3.5 rounded-lg border border-white/25 backdrop-blur-md transition-all flex items-center space-x-2 active:scale-95"
                         >
-                          <MessageCircle className="w-4 h-4 text-emerald-400" />
+                          <MessageCircle className="w-4 h-4 text-[#FFC83D]" />
                           <span>{slide.secondaryCta.label}</span>
                         </a>
                       ) : (
                         <Link
                           href={slide.secondaryCta.href}
-                          className="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm sm:text-base px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-white/20 backdrop-blur-md transition-all flex items-center space-x-2 active:scale-95"
+                          className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm px-5 py-3 sm:py-3.5 rounded-lg border border-white/25 backdrop-blur-md transition-all flex items-center space-x-2 active:scale-95"
                         >
                           <span>{slide.secondaryCta.label}</span>
                         </Link>
-                      )
-                    )}
+                      ))}
                   </div>
+
+                  {/* Subtle Spec Footnote */}
+                  <p className="font-mono text-[11px] text-slate-300/90 pt-1 tracking-wide">
+                    {slide.specNote}
+                  </p>
                 </div>
               </div>
             </div>
           );
         })}
 
-        {/* Manual Navigation Controls (Desktop & Tablet) */}
-        <div className="absolute inset-y-0 left-4 right-4 z-30 hidden sm:flex items-center justify-between pointer-events-none">
-          {/* Previous Arrow */}
-          <button
-            type="button"
-            onClick={goToPrev}
-            aria-label="Previous Hero Slide"
-            className="pointer-events-auto w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-[#101B38]/70 hover:bg-[#101B38] text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-xl hover:border-[#FFC83D]"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-
-          {/* Next Arrow */}
-          <button
-            type="button"
-            onClick={goToNext}
-            aria-label="Next Hero Slide"
-            className="pointer-events-auto w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-[#101B38]/70 hover:bg-[#101B38] text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-xl hover:border-[#FFC83D]"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-        </div>
-
-        {/* Bottom Interactive Control Strip (Pagination + Autoplay Indicator) */}
-        <div className="absolute bottom-4 sm:bottom-6 inset-x-0 z-30 pointer-events-none">
-          <div className="site-container flex items-center justify-between">
-            {/* Active Slide Indicators with Progress Fill */}
-            <div className="flex items-center space-x-2 sm:space-x-3 pointer-events-auto bg-[#101B38]/80 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/15 shadow-xl">
-              {SLIDES.map((slide, index) => {
-                const isActive = index === current;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => goToSlide(index)}
-                    aria-label={`Go to slide ${index + 1}: ${slide.category}`}
-                    className={`relative transition-all duration-300 rounded-full h-2 overflow-hidden ${
-                      isActive ? "w-8 sm:w-12 bg-white/20" : "w-2 sm:w-2.5 bg-white/30 hover:bg-white/60"
-                    }`}
-                  >
-                    {isActive && (
-                      <span
-                        key={current}
-                        className={`absolute inset-0 bg-[#FFC83D] ${
-                          !isPaused && !prefersReducedMotion ? "animate-progress" : "w-full"
-                        }`}
-                        style={{
-                          animationDuration: `${AUTOPLAY_INTERVAL}ms`,
-                        }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-
-              {/* Slide Counter (e.g. 01 / 05) */}
-              <div className="pl-2 border-l border-white/20 text-xs font-mono font-bold tracking-wider text-slate-300 flex items-center space-x-1">
+        {/* Architectural Bottom Control Rail */}
+        <div className="absolute bottom-0 inset-x-0 z-30 border-t border-white/10 bg-[#0B132B]/70 backdrop-blur-md">
+          <div className="site-container py-3 flex items-center justify-between gap-4">
+            {/* Progress Segments & Tabular Counter */}
+            <div className="flex items-center space-x-3">
+              <div className="font-mono text-xs font-bold tracking-wider text-slate-300 tabular-nums shrink-0">
                 <span className="text-[#FFC83D]">0{current + 1}</span>
-                <span className="text-slate-500">/</span>
+                <span className="text-slate-500 mx-1">/</span>
                 <span>0{SLIDES.length}</span>
+              </div>
+
+              <div className="flex items-center space-x-1.5">
+                {SLIDES.map((slide, index) => {
+                  const isActive = index === current;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => goToSlide(index)}
+                      aria-label={`Go to slide ${index + 1}: ${slide.category}`}
+                      className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${
+                        isActive ? "w-8 sm:w-12 bg-white/25" : "w-3 sm:w-4 bg-white/20 hover:bg-white/40"
+                      }`}
+                    >
+                      {isActive && (
+                        <span
+                          key={current}
+                          className={`absolute inset-0 bg-[#FFC83D] ${
+                            !isPaused && !prefersReducedMotion ? "animate-progress" : "w-full"
+                          }`}
+                          style={{ animationDuration: `${AUTOPLAY_INTERVAL}ms` }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Autoplay Pause / Play Toggle (Accessibility) */}
-            <button
-              type="button"
-              onClick={() => setIsPaused(!isPaused)}
-              aria-label={isPaused ? "Resume automatic slide rotation" : "Pause automatic slide rotation"}
-              className="pointer-events-auto hidden md:flex items-center space-x-1.5 text-xs text-slate-300 bg-[#101B38]/80 hover:bg-[#101B38] px-3 py-1.5 rounded-full border border-white/15 backdrop-blur-md transition-colors shadow-lg"
-            >
-              {isPaused ? (
-                <>
-                  <Play className="w-3 h-3 text-emerald-400 fill-emerald-400" />
-                  <span className="text-[11px] font-semibold">Paused</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="w-3 h-3 text-amber-400" />
-                  <span className="text-[11px] font-semibold">Auto-Playing</span>
-                </>
-              )}
-            </button>
+            {/* Active Slide Label (Desktop) */}
+            <div className="hidden lg:block font-mono text-[11px] uppercase tracking-widest text-slate-300 truncate">
+              {SLIDES[current].category}
+            </div>
+
+            {/* Prev / Pause / Next Controls */}
+            <div className="flex items-center space-x-1.5">
+              <button
+                type="button"
+                onClick={goToPrev}
+                aria-label="Previous Hero Slide"
+                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsPaused(!isPaused)}
+                aria-label={isPaused ? "Resume slide rotation" : "Pause slide rotation"}
+                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 hidden sm:flex items-center justify-center transition-colors cursor-pointer"
+              >
+                {isPaused ? <Play className="w-3.5 h-3.5 text-[#FFC83D]" /> : <Pause className="w-3.5 h-3.5" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={goToNext}
+                aria-label="Next Hero Slide"
+                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

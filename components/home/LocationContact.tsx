@@ -22,16 +22,21 @@ Details: ${message || "Please provide quotation and turnaround time."}`;
   };
 
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-slate-50 relative" id="contact">
+    <section className="py-16 sm:py-20 lg:py-24 bg-[#FAFAF7] border-t border-[#0B132B]/10 relative" id="contact">
       <div className="site-container">
-        <div className="text-center max-w-3xl xl:max-w-4xl mx-auto mb-12 sm:mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-red bg-red-50 px-3 py-1 rounded-md">
-            Direct Workshop & Reception Desk
-          </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black text-brand-navy tracking-tight mt-3">
-            Visit Us or Contact Our Team
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base xl:text-lg mt-2">
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 mb-10 border-b border-[#0B132B]/15 gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <div className="flex items-center space-x-2.5">
+              <span className="h-[2px] w-6 bg-[#F04446] inline-block" />
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0B132B]">
+                Direct Workshop &amp; Reception Desk
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-heading font-extrabold text-[#0B132B] tracking-[-0.025em]">
+              Visit Us or Contact Our Team
+            </h2>
+          </div>
+          <p className="text-slate-600 text-xs sm:text-sm max-w-md">
             Conveniently located opposite Tirumala Hospital near Seven Roads Circle in Kadapa. Walk in or connect on WhatsApp.
           </p>
         </div>
@@ -98,7 +103,7 @@ Details: ${message || "Please provide quotation and turnaround time."}`;
                     href={BUSINESS_DATA.contacts.primaryOrders.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-gradient-to-r from-[#FF7A00] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white rounded-lg transition-all shadow-sm active:scale-95"
+                    className="p-2 bg-[#F04446] hover:bg-[#D63335] text-white rounded-lg transition-colors active:scale-95"
                     title="WhatsApp Line 1"
                   >
                     <MessageCircle className="w-3.5 h-3.5 fill-white" />
@@ -124,7 +129,7 @@ Details: ${message || "Please provide quotation and turnaround time."}`;
                     href={BUSINESS_DATA.contacts.signageStructural.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-gradient-to-r from-[#FF7A00] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white rounded-lg transition-all shadow-sm active:scale-95"
+                    className="p-2 bg-[#F04446] hover:bg-[#D63335] text-white rounded-lg transition-colors active:scale-95"
                     title="WhatsApp Line 2"
                   >
                     <MessageCircle className="w-3.5 h-3.5 fill-white" />
@@ -143,7 +148,7 @@ Details: ${message || "Please provide quotation and turnaround time."}`;
                     href={BUSINESS_DATA.contacts.receptionDesk.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-gradient-to-r from-[#FF7A00] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white rounded-lg inline-flex items-center space-x-1 text-[11px] font-bold transition-all shadow-sm active:scale-95"
+                    className="p-2 bg-[#F04446] hover:bg-[#D63335] text-white rounded-lg inline-flex items-center space-x-1 text-[11px] font-bold transition-colors active:scale-95"
                   >
                     <MessageCircle className="w-3.5 h-3.5 fill-white" />
                     <span>WhatsApp</span>
@@ -245,7 +250,7 @@ Details: ${message || "Please provide quotation and turnaround time."}`;
 
                 <button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-[#FF7A00] via-[#FF5500] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white font-black py-3.5 px-4 rounded-xl shadow-md shadow-orange-950/40 border-t border-amber-200/50 transition-all flex items-center justify-center space-x-2 text-sm active:scale-95"
+                  className="w-full bg-[#F04446] hover:bg-[#D63335] text-white font-bold py-3.5 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2 text-sm active:scale-95 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
                   <span>Send Request to WhatsApp Orders</span>

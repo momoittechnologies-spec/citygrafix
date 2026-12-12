@@ -311,38 +311,40 @@ export default function PriceHighlights() {
   }, [activeFilter]);
 
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-white relative" id="popular-products">
+    <section className="py-16 sm:py-20 lg:py-24 bg-white border-b border-[#0B132B]/10 relative" id="popular-products">
       <div className="site-container">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10">
-          <div>
-            <div className="inline-flex items-center space-x-1.5 bg-orange-100 text-[#F97316] px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider mb-2.5 border border-orange-200">
-              <Sparkles className="w-3.5 h-3.5 text-[#F97316]" />
-              <span>Direct Workshop Production</span>
+        {/* Swiss Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 mb-8 border-b border-[#0B132B]/15 gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <div className="flex items-center space-x-2.5">
+              <span className="h-[2px] w-6 bg-[#F04446] inline-block" />
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0B132B]">
+                Direct Workshop Production
+              </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-heading font-black text-[#151923] tracking-tight">
-              Popular Products & Printing Solutions
+            <h2 className="text-2xl sm:text-4xl font-heading font-extrabold text-[#0B132B] tracking-[-0.025em]">
+              Popular Products &amp; Printing Solutions
             </h2>
-            <p className="text-[#667085] text-sm sm:text-base xl:text-lg mt-2 max-w-2xl leading-relaxed">
-              Explore authentic personalized gifts, custom ceramic mugs, round badges, photo frames, and heavy-duty commercial advertising prints made right in Kadapa.
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Explore personalized gifts, ceramic mugs, round badges, photo frames, and commercial advertising prints crafted in Kadapa.
             </p>
           </div>
 
-          <div className="mt-4 md:mt-0 flex items-center space-x-3 shrink-0">
+          <div className="flex items-center space-x-2.5 shrink-0">
             <a
               href={getWhatsAppLink("Hello City Grafix, I want to inquire about your popular printing products:")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center text-xs sm:text-sm font-bold bg-[#F97316] hover:bg-[#EA580C] text-white px-4 py-2.5 rounded-xl transition-all shadow-md shadow-orange-500/20 space-x-1.5 active:scale-95"
+              className="inline-flex items-center text-xs sm:text-sm font-bold bg-[#F04446] hover:bg-[#D63335] text-white px-4 py-2.5 rounded-lg transition-colors space-x-1.5 active:scale-95"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
               <span>WhatsApp Enquiry</span>
             </a>
             <Link
               href="/pricing"
-              className="inline-flex items-center text-xs sm:text-sm font-bold text-[#151923] border border-[#E5E7EB] px-4 py-2.5 rounded-xl hover:bg-[#F4F5F7] transition-colors"
+              className="inline-flex items-center text-xs sm:text-sm font-bold text-[#0B132B] border border-[#0B132B]/15 px-4 py-2.5 rounded-lg hover:bg-[#FAFAF7] transition-colors"
             >
-              <span>Gifts Rate Card →</span>
+              <span>Full Rate Card →</span>
             </Link>
           </div>
         </div>
@@ -351,33 +353,33 @@ export default function PriceHighlights() {
         <div className="flex flex-wrap items-center gap-2 mb-8">
           <button
             onClick={() => setActiveFilter("all")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               activeFilter === "all"
-                ? "bg-[#151923] text-white shadow-sm"
-                : "bg-[#F4F5F7] text-[#667085] hover:bg-slate-200 hover:text-[#151923]"
+                ? "bg-[#0B132B] text-white"
+                : "bg-[#FAFAF7] text-slate-700 border border-[#0B132B]/12 hover:border-[#0B132B]/35"
             }`}
           >
             All Products ({POPULAR_PRODUCTS.length})
           </button>
           <button
             onClick={() => setActiveFilter("gifts")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               activeFilter === "gifts"
-                ? "bg-[#F97316] text-white shadow-sm"
-                : "bg-[#F4F5F7] text-[#667085] hover:bg-slate-200 hover:text-[#151923]"
+                ? "bg-[#F04446] text-white"
+                : "bg-[#FAFAF7] text-slate-700 border border-[#0B132B]/12 hover:border-[#0B132B]/35"
             }`}
           >
-            Personalized Gifts & Badges (8)
+            Personalized Gifts &amp; Badges (8)
           </button>
           <button
             onClick={() => setActiveFilter("commercial")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               activeFilter === "commercial"
-                ? "bg-[#151923] text-white shadow-sm"
-                : "bg-[#F4F5F7] text-[#667085] hover:bg-slate-200 hover:text-[#151923]"
+                ? "bg-[#0B132B] text-white"
+                : "bg-[#FAFAF7] text-slate-700 border border-[#0B132B]/12 hover:border-[#0B132B]/35"
             }`}
           >
-            Commercial Printing & Signage (4)
+            Commercial Printing &amp; Signage (4)
           </button>
         </div>
 
@@ -386,11 +388,11 @@ export default function PriceHighlights() {
           {filteredProducts.map((product, idx) => (
             <div
               key={product.id}
-              className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+              className="bg-white rounded-xl overflow-hidden border border-[#0B132B]/12 hover:border-[#0B132B]/35 transition-all duration-300 flex flex-col justify-between group"
             >
-              {/* Product Visual Container (Aspect-Square With Object-Contain to Preserve Entire Graphic Uncropped) */}
+              {/* Product Visual Container */}
               <div
-                className="relative aspect-square w-full overflow-hidden bg-slate-50 border-b border-slate-100 flex items-center justify-center p-2 cursor-pointer group/img"
+                className="relative aspect-square w-full overflow-hidden bg-[#FAFAF7] border-b border-[#0B132B]/10 flex items-center justify-center p-2 cursor-pointer group/img"
                 onClick={() =>
                   setSelectedImage({
                     src: product.image,
@@ -409,21 +411,16 @@ export default function PriceHighlights() {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
 
-                {/* Floating Badges */}
-                <div className="absolute top-3 left-3 bg-[#151923]/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-bold text-white border border-white/10 shadow-sm">
-                  {product.badge}
-                </div>
-
-                <div className="absolute bottom-2.5 right-3 bg-black/70 backdrop-blur-md px-2 py-0.5 rounded text-[10px] text-white font-mono flex items-center space-x-1">
-                  <Clock className="w-3 h-3 text-emerald-400" />
+                <div className="absolute bottom-2.5 right-3 bg-[#0B132B]/85 backdrop-blur-md px-2 py-0.5 rounded text-[10px] text-white font-mono flex items-center space-x-1">
+                  <Clock className="w-3 h-3 text-[#FFC83D]" />
                   <span>{product.turnaround}</span>
                 </div>
 
                 {/* Hover Zoom Prompt */}
-                <div className="absolute inset-0 bg-slate-950/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                  <span className="bg-white/95 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center space-x-1.5">
-                    <ZoomIn className="w-3.5 h-3.5 text-[#F97316]" />
-                    <span>View Full Flyer</span>
+                <div className="absolute inset-0 bg-[#0B132B]/25 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                  <span className="bg-white text-[#0B132B] text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg flex items-center space-x-1.5">
+                    <ZoomIn className="w-3.5 h-3.5 text-[#F04446]" />
+                    <span>View Flyer</span>
                   </span>
                 </div>
               </div>
@@ -431,27 +428,27 @@ export default function PriceHighlights() {
               {/* Card Body */}
               <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[#F97316] tracking-wider block">
+                  <span className="font-mono text-[10px] uppercase font-bold text-[#F04446] tracking-wider block">
                     {product.category}
                   </span>
-                  <h3 className="text-sm sm:text-base font-heading font-black text-[#151923] mt-1 group-hover:text-[#F97316] transition-colors line-clamp-1">
+                  <h3 className="text-sm sm:text-base font-heading font-bold text-[#0B132B] mt-1 group-hover:text-[#2255D6] transition-colors line-clamp-1">
                     {product.name}
                   </h3>
-                  <span className="text-[11px] text-slate-500 font-medium block mt-0.5">
+                  <span className="text-[11px] text-slate-400 font-medium block mt-0.5">
                     {product.telugu}
                   </span>
 
-                  {/* Structured Variants Pills */}
+                  {/* Structured Variants */}
                   {product.variants && (
                     <div className="flex flex-wrap gap-1.5 mt-2.5">
                       {product.variants.map((v, idx) => (
                         <span
                           key={idx}
-                          className="inline-flex items-center space-x-1 text-[10px] bg-slate-50 hover:bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md border border-slate-200 transition-colors"
+                          className="inline-flex items-center space-x-1 text-[10px] bg-[#FAFAF7] text-slate-700 px-2 py-0.5 rounded border border-[#0B132B]/10"
                         >
                           <span className="font-medium">{v.label}</span>
                           {v.price && (
-                            <span className="font-bold text-[#151923] border-l border-slate-300 pl-1">
+                            <span className="font-mono font-bold text-[#0B132B] border-l border-[#0B132B]/15 pl-1">
                               {v.price}
                             </span>
                           )}
@@ -466,10 +463,10 @@ export default function PriceHighlights() {
                 </div>
 
                 {/* Price Display & Actions */}
-                <div className="pt-3 border-t border-slate-100 space-y-3">
+                <div className="pt-3 border-t border-[#0B132B]/10 space-y-3">
                   <div className="flex items-baseline justify-between">
                     <div>
-                      <span className="text-xl sm:text-2xl font-black text-[#151923] font-mono">
+                      <span className="text-xl sm:text-2xl font-extrabold text-[#0B132B] font-mono">
                         {product.rate}
                       </span>
                       <span className="text-[10px] text-slate-500 block">
@@ -480,7 +477,7 @@ export default function PriceHighlights() {
                     {product.detailUrl && (
                       <Link
                         href={product.detailUrl}
-                        className="text-xs text-[#F97316] font-bold hover:underline inline-flex items-center space-x-0.5"
+                        className="text-xs text-[#0B132B] font-bold hover:text-[#F04446] inline-flex items-center space-x-0.5 transition-colors"
                       >
                         <span>Details</span>
                         <ArrowRight className="w-3 h-3" />
@@ -492,7 +489,7 @@ export default function PriceHighlights() {
                     href={getWhatsAppLink(product.whatsappMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-[#10B981] hover:bg-[#059669] text-white text-xs font-bold py-2.5 px-3 rounded-xl transition-colors flex items-center justify-center space-x-1.5 shadow-sm active:scale-95"
+                    className="w-full bg-[#F04446] hover:bg-[#D63335] text-white text-xs font-bold py-2.5 px-3 rounded-lg transition-colors flex items-center justify-center space-x-1.5 active:scale-95"
                   >
                     <MessageCircle className="w-3.5 h-3.5 fill-white" />
                     <span>Order on WhatsApp</span>
@@ -503,39 +500,36 @@ export default function PriceHighlights() {
           ))}
         </div>
 
-        {/* Commercial Printing & Signage Quotation Notice */}
-        <div className="mt-12 bg-gradient-to-r from-slate-900 via-[#151923] to-slate-950 text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-white/10 shadow-xl">
+        {/* Commercial Printing & Easy EMI Quotation Notice */}
+        <div className="mt-12 bg-[#0B132B] text-white rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-white/10">
           <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-amber-400/15 border border-amber-400/30 px-2.5 py-0.5 rounded-full inline-block">
-                Commercial & Architectural Printing
-              </span>
-              <span className="text-[11px] font-black uppercase tracking-wider text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
-                <span>⚡ 0% EMI on Bajaj Finance</span>
+            <div className="flex items-center space-x-2.5">
+              <span className="h-[2px] w-5 bg-[#FFC83D] inline-block" />
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#FFC83D]">
+                Commercial Printing &amp; Easy EMI
               </span>
             </div>
-            <h3 className="text-lg sm:text-xl font-heading font-black text-white">
+            <h3 className="text-lg sm:text-xl font-heading font-bold text-white">
               Looking for Star Flex, 3D LED Signboards, Jumbo Xerox or Visiting Cards?
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Commercial advertising and engineering CAD prints are custom quoted based on dimensions and specifications.
-              <strong className="text-amber-400"> Now available on Bajaj Finance:</strong> Get instant credit from ₹5,000 to ₹50,000 with down payment starting from just ₹1,000 & zero interest charges!
+              Get your printing and signage needs fulfilled at City Grafix with easy EMI services. Conveniently pay monthly via Bajaj Finance while accessing top-quality digital printing in Kadapa.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/emi-finance"
-              className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all shadow-md flex items-center space-x-1.5"
+              className="bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg border border-white/20 transition-colors flex items-center space-x-1.5"
             >
-              <span>Check 0% EMI Details</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Easy EMI Details</span>
+              <ArrowRight className="w-4 h-4 text-[#FFC83D]" />
             </Link>
             <a
               href={getWhatsAppLink("Hello City Grafix, I need a quotation for commercial printing (Flex Banners / 3D Signage / Jumbo Xerox / Visiting Cards):")}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gradient-to-r from-[#FF7A00] via-[#FF5500] to-[#E63900] hover:from-[#FFA000] hover:to-[#FF4D00] text-white font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all shadow-md shadow-orange-950/40 border-t border-amber-200/40 flex items-center space-x-1.5 active:scale-95"
+              className="bg-[#F04446] hover:bg-[#D63335] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-colors flex items-center space-x-1.5 active:scale-95"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
               <span>Get WhatsApp Quote</span>
@@ -544,8 +538,8 @@ export default function PriceHighlights() {
         </div>
 
         <div className="mt-6 text-center">
-          <p className="text-xs text-[#667085]">
-            * All personalized gifts are manufactured in-house in Kadapa with same-day turnaround (1 to 2 hours). Follow @citygrafix1 on Instagram for Flat 10% Off Photo Frames!
+          <p className="text-xs text-slate-500">
+            * All personalized gifts are manufactured in-house in Kadapa with same-day turnaround (1 to 2 hours). Follow @citygrafix1 on Instagram for Flat 10% Off Photo Frames.
           </p>
         </div>
       </div>
@@ -553,21 +547,21 @@ export default function PriceHighlights() {
       {/* Lightbox / High-Resolution Product Flyer Modal */}
       {selectedImage && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#0B132B]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
           onClick={() => setSelectedImage(null)}
         >
           <div
-            className="relative bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
+            className="relative bg-white rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh] border border-[#0B132B]/15"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-4 border-b border-slate-100 bg-slate-50">
-              <h3 className="font-heading font-black text-slate-900 text-sm sm:text-base">
+            <div className="flex items-center justify-between p-4 border-b border-[#0B132B]/10 bg-[#FAFAF7]">
+              <h3 className="font-heading font-bold text-[#0B132B] text-sm sm:text-base">
                 {selectedImage.title}
               </h3>
               <button
                 onClick={() => setSelectedImage(null)}
-                className="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-[#0B132B]/10 hover:bg-[#0B132B]/20 text-[#0B132B] flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
@@ -575,7 +569,7 @@ export default function PriceHighlights() {
             </div>
 
             {/* Modal Image Display */}
-            <div className="relative w-full aspect-square bg-slate-100 p-2 overflow-hidden flex items-center justify-center">
+            <div className="relative w-full aspect-square bg-[#FAFAF7] p-2 overflow-hidden flex items-center justify-center">
               <Image
                 src={selectedImage.src}
                 alt={selectedImage.title}
@@ -586,7 +580,7 @@ export default function PriceHighlights() {
             </div>
 
             {/* Modal Footer Action */}
-            <div className="p-4 bg-white border-t border-slate-100 flex items-center justify-between gap-3">
+            <div className="p-4 bg-white border-t border-[#0B132B]/10 flex items-center justify-between gap-3">
               <span className="text-xs text-slate-500 font-medium">
                 Official City Grafix Workshop Catalog
               </span>
@@ -594,7 +588,7 @@ export default function PriceHighlights() {
                 href={getWhatsAppLink(selectedImage.whatsappMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#10B981] hover:bg-[#059669] text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center space-x-1.5 shadow-md active:scale-95"
+                className="bg-[#F04446] hover:bg-[#D63335] text-white text-xs font-bold py-2.5 px-4 rounded-lg transition-colors flex items-center space-x-1.5 active:scale-95"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
                 <span>Order this item on WhatsApp</span>

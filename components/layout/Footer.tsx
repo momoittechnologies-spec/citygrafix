@@ -8,7 +8,7 @@ import InstallAppButton from "@/components/pwa/InstallAppButton";
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-dark text-slate-300 border-t border-white/10 pt-14 sm:pt-16 lg:pt-20 pb-32 sm:pb-28 md:pb-16 lg:pb-16">
+    <footer className="bg-[#0B132B] text-slate-300 border-t border-white/10 pt-14 sm:pt-16 lg:pt-20 pb-32 sm:pb-28 md:pb-16 lg:pb-16">
       <div className="site-container">
         {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 pb-12 sm:pb-14 border-b border-white/10">
@@ -102,13 +102,10 @@ export default function Footer() {
               <li>
                 <Link
                   href="/photomall"
-                  className="hover:text-white transition-colors text-amber-300 font-bold flex items-center space-x-1.5 group"
+                  className="hover:text-white transition-colors text-[#FFC83D] font-semibold flex items-center space-x-1.5 group"
                 >
-                  <Camera className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
+                  <Camera className="w-3.5 h-3.5 text-[#FFC83D]" />
                   <span>City PhotoMall (Client Portal)</span>
-                  <span className="text-[9px] uppercase tracking-wider font-extrabold px-1.5 py-0.5 bg-gradient-to-r from-[#FF7A00] to-[#E63900] text-white rounded-full shadow-sm">
-                    New
-                  </span>
                 </Link>
               </li>
               <li>
@@ -117,8 +114,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/emi-finance" className="hover:text-white transition-colors text-amber-300 font-bold flex items-center space-x-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                <Link href="/emi-finance" className="hover:text-white transition-colors text-[#FFC83D] font-semibold flex items-center space-x-1.5">
                   <span>Easy EMI (Bajaj Finance)</span>
                 </Link>
               </li>
@@ -168,10 +164,9 @@ export default function Footer() {
 
           {/* Column 4: Contact & Workshop Hours */}
           <div className="lg:col-span-3 space-y-3.5">
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider border-l-2 border-emerald-500 pl-2.5 flex items-center justify-between">
+            <h4 className="text-white font-bold text-sm uppercase tracking-wider border-l-2 border-[#FFC83D] pl-2.5 flex items-center justify-between">
               <span>Kadapa Workshop</span>
-              <span className="text-[10px] text-emerald-400 font-mono flex items-center">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse mr-1" />
+              <span className="text-[10px] text-[#FFC83D] font-mono">
                 Open 7 Days
               </span>
             </h4>

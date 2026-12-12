@@ -200,75 +200,74 @@ export default function ReviewSection() {
       : GOOGLE_REVIEWS.filter((r) => r.serviceCategory === activeCategory);
 
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative border-t border-slate-200/80">
+    <section className="py-16 sm:py-20 lg:py-24 bg-white relative border-t border-[#0B132B]/10">
       <div className="site-container">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center space-x-2 bg-white border border-slate-200 shadow-xs px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-800 mb-4">
-            <GoogleLogo className="w-4 h-4" />
-            <span className="font-semibold text-slate-600">Google Business Profile</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-emerald-700 font-bold flex items-center space-x-1">
-              <span>5.0 Star Rating</span>
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 inline" />
-            </span>
+        {/* Swiss Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 mb-10 border-b border-[#0B132B]/15 gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <div className="flex items-center space-x-2.5">
+              <span className="h-[2px] w-6 bg-[#F04446] inline-block" />
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0B132B]">
+                Google Business Profile • 5.0 ★
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-heading font-extrabold text-[#0B132B] tracking-[-0.025em]">
+              Trusted by Businesses &amp; Engineers in Kadapa
+            </h2>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#151923] tracking-tight">
-            Trusted by 500+ Businesses & Engineers in Kadapa
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base mt-2.5 leading-relaxed">
-            Authentic, verified reviews from local civil engineers, doctors, showroom owners, builders, and families who rely on our direct in-house printing workshop.
+          <p className="text-slate-600 text-xs sm:text-sm max-w-md leading-relaxed">
+            Verified reviews from local civil engineers, doctors, showroom owners, and families who rely on our direct workshop.
           </p>
         </div>
 
-        {/* Master Google Business Rating Card */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-10">
+        {/* Master Google Business Rating Strip */}
+        <div className="bg-[#FAFAF7] rounded-xl border border-[#0B132B]/12 p-6 sm:p-8 mb-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Google Score Pillar */}
-            <div className="lg:col-span-4 flex items-center space-x-4 sm:space-x-5 lg:border-r lg:border-slate-100 lg:pr-8">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center shrink-0 shadow-inner">
-                <GoogleLogo className="w-9 h-9 sm:w-11 sm:h-11" />
+            <div className="lg:col-span-4 flex items-center space-x-4 sm:space-x-5 lg:border-r lg:border-[#0B132B]/10 lg:pr-8">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white border border-[#0B132B]/12 flex items-center justify-center shrink-0">
+                <GoogleLogo className="w-8 h-8 sm:w-9 sm:h-9" />
               </div>
               <div>
                 <div className="flex items-baseline space-x-2">
-                  <span className="text-3xl sm:text-4xl font-black text-slate-900 font-mono tracking-tight">
+                  <span className="text-3xl sm:text-4xl font-extrabold text-[#0B132B] font-mono tracking-tight">
                     5.0
                   </span>
-                  <div className="flex text-amber-400 space-x-0.5">
+                  <div className="flex text-[#FFC83D] space-x-0.5">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 fill-amber-400 text-amber-400" />
+                      <Star key={i} className="w-4 h-4 fill-[#FFC83D] text-[#FFC83D]" />
                     ))}
                   </div>
                 </div>
-                <div className="text-xs sm:text-sm font-bold text-slate-900 mt-1">
-                  Over 520+ Verified Reviews
+                <div className="text-xs sm:text-sm font-bold text-[#0B132B] mt-1">
+                  100+ Verified Google Reviews
                 </div>
-                <div className="flex items-center space-x-1.5 text-[11px] text-emerald-600 font-semibold mt-0.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>100% Verified Kadapa Customers</span>
+                <div className="flex items-center space-x-1.5 text-[11px] text-slate-600 font-medium mt-0.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#0B132B]" />
+                  <span>Verified Kadapa Customers</span>
                 </div>
               </div>
             </div>
 
             {/* Direct Workshop Pillars */}
-            <div className="lg:col-span-5 grid grid-cols-3 gap-3 text-center sm:text-left py-2 border-y sm:border-y-0 sm:border-x border-slate-100 sm:px-4 lg:px-6">
-              <div className="p-2 sm:p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div className="text-base sm:text-lg font-black text-brand-dark font-mono">15 Min</div>
+            <div className="lg:col-span-5 grid grid-cols-3 divide-x divide-[#0B132B]/10 text-center sm:text-left py-2 border-y sm:border-y-0 sm:border-x border-[#0B132B]/10">
+              <div className="px-3">
+                <div className="text-base sm:text-lg font-extrabold text-[#0B132B] font-mono">15 Min</div>
                 <div className="text-[11px] text-slate-500 font-medium leading-tight mt-0.5">
-                  CAD Plotting Turnaround
+                  CAD Turnaround
                 </div>
               </div>
-              <div className="p-2 sm:p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div className="text-base sm:text-lg font-black text-brand-dark font-mono">Direct</div>
+              <div className="px-3">
+                <div className="text-base sm:text-lg font-extrabold text-[#0B132B] font-mono">Direct</div>
                 <div className="text-[11px] text-slate-500 font-medium leading-tight mt-0.5">
-                  Workshop Production
+                  In-House Print
                 </div>
               </div>
-              <div className="p-2 sm:p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <div className="text-base sm:text-lg font-black text-brand-dark font-mono">7 Days</div>
+              <div className="px-3">
+                <div className="text-base sm:text-lg font-extrabold text-[#0B132B] font-mono">7 Days</div>
                 <div className="text-[11px] text-slate-500 font-medium leading-tight mt-0.5">
-                  Open Every Week
+                  Open Weekly
                 </div>
               </div>
             </div>
@@ -279,7 +278,7 @@ export default function ReviewSection() {
                 href={BUSINESS_DATA.socialLinks.googleReviews}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-brand-red hover:bg-brand-redDark text-white font-bold px-4 py-2.5 rounded-xl transition-colors text-xs sm:text-sm flex items-center justify-center space-x-2 shadow-xs"
+                className="bg-[#F04446] hover:bg-[#D63335] text-white font-bold px-4 py-2.5 rounded-lg transition-colors text-xs sm:text-sm flex items-center justify-center space-x-2"
               >
                 <MessageSquarePlus className="w-4 h-4" />
                 <span>Write a Google Review</span>
@@ -289,9 +288,9 @@ export default function ReviewSection() {
                 href={BUSINESS_DATA.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl transition-colors text-xs sm:text-sm flex items-center justify-center space-x-2 border border-slate-200"
+                className="bg-white hover:bg-slate-50 text-[#0B132B] font-bold px-4 py-2.5 rounded-lg transition-colors text-xs sm:text-sm flex items-center justify-center space-x-2 border border-[#0B132B]/15"
               >
-                <MapPin className="w-4 h-4 text-brand-red" />
+                <MapPin className="w-4 h-4 text-[#F04446]" />
                 <span>View on Google Maps</span>
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
               </a>
@@ -300,15 +299,15 @@ export default function ReviewSection() {
         </div>
 
         {/* Category Filters */}
-        <div className="flex items-center space-x-2 overflow-x-auto pb-3 mb-8 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="flex items-center space-x-2 overflow-x-auto pb-3 mb-8 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer border ${
+              className={`px-3.5 sm:px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors shrink-0 cursor-pointer border ${
                 activeCategory === cat.id
-                  ? "bg-brand-navy text-white border-brand-navy shadow-sm"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-[#0B132B] text-white border-[#0B132B]"
+                  : "bg-[#FAFAF7] text-slate-700 border-[#0B132B]/12 hover:border-[#0B132B]/35"
               }`}
             >
               {cat.label}
@@ -316,25 +315,24 @@ export default function ReviewSection() {
           ))}
         </div>
 
-        {/* Review Cards Grid & Mobile Horizontal Snap Carousel */}
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-5 overflow-x-auto pb-4 md:pb-0 snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
+        {/* Review Cards Grid */}
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-5 overflow-x-auto pb-4 md:pb-0 snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
           {filteredReviews.map((r) => (
             <div
               key={r.id}
-              className="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-center bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between hover:border-slate-300 hover:shadow-md transition-all relative group"
+              className="min-w-[280px] sm:min-w-[320px] md:min-w-0 snap-center bg-[#FAFAF7] border border-[#0B132B]/12 rounded-xl p-5 flex flex-col justify-between hover:border-[#0B132B]/35 transition-colors relative group"
             >
-              {/* Card Header */}
               <div>
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="flex items-center space-x-3">
                     <div
-                      className={`w-10 h-10 rounded-full ${r.avatarBg} text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0`}
+                      className="w-9 h-9 rounded-lg bg-[#0B132B] text-white font-mono font-bold text-xs flex items-center justify-center shrink-0"
                     >
                       {r.initials}
                     </div>
                     <div>
-                      <h4 className="font-bold text-slate-900 text-sm leading-tight flex items-center space-x-1">
-                        <span>{r.name}</span>
+                      <h4 className="font-bold text-[#0B132B] text-sm leading-tight">
+                        {r.name}
                       </h4>
                       <p className="text-[11px] text-slate-500 font-medium truncate max-w-[170px]">
                         {r.role}
@@ -342,34 +340,30 @@ export default function ReviewSection() {
                     </div>
                   </div>
 
-                  <GoogleLogo className="w-4 h-4 shrink-0 opacity-80 group-hover:opacity-100 transition-opacity" />
+                  <GoogleLogo className="w-4 h-4 shrink-0 opacity-80" />
                 </div>
 
-                {/* Rating Stars & Time */}
                 <div className="flex items-center justify-between mb-2.5">
-                  <div className="flex text-amber-400 space-x-0.5">
+                  <div className="flex text-[#FFC83D] space-x-0.5">
                     {[...Array(r.rating)].map((_, idx) => (
-                      <Star key={idx} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                      <Star key={idx} className="w-3.5 h-3.5 fill-[#FFC83D] text-[#FFC83D]" />
                     ))}
                   </div>
                   <span className="text-[11px] font-mono text-slate-400">{r.timeAgo}</span>
                 </div>
 
-                {/* Service Tag */}
-                <div className="inline-block bg-slate-100 text-slate-700 text-[10px] font-semibold px-2.5 py-1 rounded-md mb-3 border border-slate-200/60">
+                <div className="inline-block bg-white text-[#0B132B] text-[10px] font-mono font-semibold px-2.5 py-1 rounded mb-3 border border-[#0B132B]/10">
                   {r.serviceBadge}
                 </div>
 
-                {/* Content */}
                 <p className="text-slate-700 text-xs sm:text-[13px] leading-relaxed">
                   &ldquo;{r.content}&rdquo;
                 </p>
               </div>
 
-              {/* Card Footer: Local Guide & Helpful count */}
-              <div className="pt-3.5 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+              <div className="pt-3.5 mt-4 border-t border-[#0B132B]/10 flex items-center justify-between text-[11px] text-slate-500">
                 <div className="flex items-center space-x-1 text-slate-500 truncate mr-2">
-                  <MapPin className="w-3 h-3 text-brand-red shrink-0" />
+                  <MapPin className="w-3 h-3 text-[#F04446] shrink-0" />
                   <span className="truncate">{r.location}</span>
                 </div>
 
@@ -383,11 +377,11 @@ export default function ReviewSection() {
         </div>
 
         {/* Bottom Trust Assurance Bar */}
-        <div className="mt-10 sm:mt-12 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 shadow-xs">
+        <div className="mt-10 sm:mt-12 bg-[#FAFAF7] rounded-xl border border-[#0B132B]/12 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
           <div className="flex items-center space-x-2.5 text-center sm:text-left">
-            <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+            <ShieldCheck className="w-5 h-5 text-[#0B132B] shrink-0" />
             <span>
-              <strong>Verified Business Profile:</strong> City Grafix Kadapa (#21/135, Opp. Tirumala Hospital, Kadapa). Reviews are verified from actual walk-in and online clients.
+              <strong>Verified Business Profile:</strong> City Grafix Kadapa (#21/135, Opp. Tirumala Hospital, Kadapa).
             </span>
           </div>
 
@@ -395,9 +389,9 @@ export default function ReviewSection() {
             href={BUSINESS_DATA.socialLinks.googleReviews}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-brand-red hover:underline font-bold shrink-0 flex items-center space-x-1"
+            className="text-[#F04446] hover:underline font-bold shrink-0 flex items-center space-x-1"
           >
-            <span>Read all 500+ reviews on Google</span>
+            <span>Read reviews on Google</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>

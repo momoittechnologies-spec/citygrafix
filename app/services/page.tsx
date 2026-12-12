@@ -36,19 +36,22 @@ export default function ServicesIndexPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen bg-[#FAFAF7] pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceListSchema) }}
       />
       {/* Hero Header */}
-      <section className="bg-brand-navy text-white py-14 sm:py-16 border-b border-white/10">
+      <section className="bg-[#0B132B] text-white py-14 sm:py-16 border-b border-white/10">
         <div className="site-container text-center">
-          <div className="inline-flex items-center space-x-2 bg-white/10 px-3.5 py-1 rounded-md text-brand-gold text-xs font-bold uppercase tracking-wider mb-3.5 border border-white/15">
-            <span>Complete Printing Solutions in Kadapa</span>
+          <div className="inline-flex items-center space-x-2.5 mb-3.5">
+            <span className="h-[2px] w-6 bg-[#FFC83D] inline-block" />
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFC83D]">
+              Complete Printing Solutions in Kadapa
+            </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
-            Our 12 Core Printing & Gifting Services
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight text-white">
+            Our 12 Core Printing &amp; Gifting Services
           </h1>
           <p className="text-slate-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto mt-2.5">
             In-house manufacturing across wide-format flex, architectural signage, precision CAD blueprints, and personalized gifts. Zero broker markups.
@@ -57,14 +60,14 @@ export default function ServicesIndexPage() {
       </section>
 
       {/* Main Categories Navigation Bar */}
-      <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 py-3 shadow-sm">
-        <div className="site-container flex items-center space-x-2 overflow-x-auto pb-1 text-xs">
-          <span className="text-slate-400 font-semibold uppercase tracking-wider shrink-0 mr-2">Jump to:</span>
+      <div className="sticky top-14 sm:top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#0B132B]/12 py-3">
+        <div className="site-container flex items-center space-x-2 overflow-x-auto pb-1 no-scrollbar text-xs">
+          <span className="font-mono text-[10px] text-slate-400 font-semibold uppercase tracking-wider shrink-0 mr-2">Jump to:</span>
           {SERVICE_CATEGORIES.map((cat) => (
             <a
               key={cat.id}
               href={`#${cat.id}`}
-              className="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-navy hover:text-white text-slate-700 font-bold transition-colors"
+              className="shrink-0 px-3 py-1.5 rounded-lg bg-[#FAFAF7] border border-[#0B132B]/12 hover:bg-[#0B132B] hover:text-white text-[#0B132B] font-semibold transition-colors"
             >
               {cat.title}
             </a>
@@ -146,7 +149,7 @@ export default function ServicesIndexPage() {
                       <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
                         <Link
                           href={`/services/${service.slug}`}
-                          className="bg-slate-100 hover:bg-brand-navy hover:text-white text-slate-800 text-xs font-bold py-2 px-3 rounded-xl transition-colors flex items-center justify-center space-x-1"
+                          className="bg-[#FAFAF7] hover:bg-[#0B132B] hover:text-white text-[#0B132B] border border-[#0B132B]/12 text-xs font-bold py-2 px-3 rounded-lg transition-colors flex items-center justify-center space-x-1"
                         >
                           <span>Full Details</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -156,7 +159,7 @@ export default function ServicesIndexPage() {
                           href={getWhatsAppLink(service.whatsappMessage, service.recommendedLine)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2 px-3 rounded-xl transition-colors flex items-center justify-center space-x-1"
+                          className="bg-[#F04446] hover:bg-[#D63335] text-white text-xs font-bold py-2 px-3 rounded-lg transition-colors flex items-center justify-center space-x-1"
                         >
                           <MessageCircle className="w-3.5 h-3.5 fill-white" />
                           <span>WhatsApp</span>
@@ -172,38 +175,37 @@ export default function ServicesIndexPage() {
 
         {/* Dedicated Personalized Gifts & Framing Section */}
         <section id="personalized-gifts" className="scroll-mt-32 pt-8">
-          <div className="border-b-2 border-purple-600 pb-4 mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="border-b-2 border-[#0B132B] pb-4 mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-1 rounded">
-                పర్సనలైజ్డ్ గిఫ్ట్స్, ఫోటో ఫ్రేమ్స్ & డీటీఎఫ్ ప్రింటింగ్
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#F04446]">
+                పర్సనలైజ్డ్ గిఫ్ట్స్, ఫోటో ఫ్రేమ్స్ &amp; డీటీఎఫ్ ప్రింటింగ్
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-brand-navy mt-1 flex items-center space-x-2">
-                <Gift className="w-7 h-7 text-purple-600" />
-                <span>Personalized Gifts, Framing & Merchandise Studio</span>
+              <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0B132B] mt-1 flex items-center space-x-2">
+                <Gift className="w-6 h-6 text-[#F04446]" />
+                <span>Personalized Gifts, Framing &amp; Merchandise Studio</span>
               </h2>
               <p className="text-slate-600 text-sm mt-1">
                 Handcrafted wall photo frames with Glossy, Matty, or Glitter finishes, AAA ceramic mugs, magic reveal mugs, plush photo pillows, and washproof DTF T-shirts.
               </p>
             </div>
-            <div className="text-xs text-purple-700 font-semibold flex items-center">
-              <Clock className="w-4 h-4 mr-1.5" />
+            <div className="text-xs text-[#0B132B] font-mono font-semibold flex items-center">
+              <Clock className="w-4 h-4 mr-1.5 text-[#F04446]" />
               <span>Speed: 1 to 2 Hours (Same-Day)</span>
             </div>
           </div>
 
           {/* Instagram Official Follower Discount Banner */}
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-950 text-white p-5 sm:p-6 mb-8 border border-purple-500/30 shadow-xl">
+          <div className="relative overflow-hidden rounded-xl bg-[#0B132B] text-white p-5 sm:p-7 mb-8 border border-white/10">
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1.5 max-w-2xl">
-                <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-pink-500 to-rose-600 text-white text-[11px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider shadow">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Special Instagram Follower Offer</span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                  Flat 10% Discount on All Photo Frames!
+                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#FFC83D] block">
+                  Instagram Follower Offer • @citygrafix1
+                </span>
+                <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-white tracking-tight">
+                  Flat 10% Discount on All Photo Frames
                 </h3>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                  Follow our official Instagram ID <span className="text-pink-400 font-bold">@citygrafix1</span> to claim an instant 10% discount on every frame size (A4 to 24×36). Available in <strong className="text-white">Glossy Sheet</strong> (High Shine), <strong className="text-white">Matty Sheet</strong> (Non-Reflective Elegance), and <strong className="text-white">Glitter Sheet</strong> (₹50 Extra Sparkling Luxury).
+                  Follow our official Instagram ID <span className="text-[#FFC83D] font-bold">@citygrafix1</span> to claim an instant 10% discount on every frame size (A4 to 24×36). Available in <strong className="text-white">Glossy Sheet</strong>, <strong className="text-white">Matty Sheet</strong>, and <strong className="text-white">Glitter Sheet</strong> (₹50 Extra).
                 </p>
               </div>
 
@@ -212,7 +214,7 @@ export default function ServicesIndexPage() {
                   href="https://www.instagram.com/citygrafix1?exln=bmN0d2F2aDhyYzgy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600 hover:from-purple-500 hover:to-rose-500 text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-lg transition-all flex items-center space-x-2"
+                  className="bg-[#F04446] hover:bg-[#D63335] text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-lg transition-colors flex items-center space-x-2"
                 >
                   <span>Follow @citygrafix1</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -220,16 +222,12 @@ export default function ServicesIndexPage() {
 
                 <Link
                   href="/services/personalized-gifts-framing-kadapa"
-                  className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all"
+                  className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-colors"
                 >
                   <span>Explore Service Page →</span>
                 </Link>
               </div>
             </div>
-
-            {/* Background Aesthetic Glow */}
-            <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-pink-600/20 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute left-1/3 -top-10 w-48 h-48 bg-purple-600/20 rounded-full blur-3xl pointer-events-none" />
           </div>
 
           {/* 4 Specialized Gifting Products Showcase */}
@@ -237,9 +235,9 @@ export default function ServicesIndexPage() {
             {PERSONALIZED_GIFTS_ITEMS.map((gift) => (
               <div
                 key={gift.id}
-                className="bg-white rounded-2xl border border-purple-100 overflow-hidden shadow-sm hover:shadow-xl hover:border-purple-300 transition-all flex flex-col justify-between group"
+                className="bg-white rounded-xl border border-[#0B132B]/12 overflow-hidden hover:border-[#0B132B]/35 transition-all flex flex-col justify-between group"
               >
-                <div className="relative h-64 sm:h-72 w-full bg-slate-950 overflow-hidden">
+                <div className="relative h-64 sm:h-72 w-full bg-[#0B132B] overflow-hidden">
                   <Image
                     src={gift.image}
                     alt={gift.title}
@@ -247,17 +245,17 @@ export default function ServicesIndexPage() {
                     className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
-                  <div className="absolute top-3 left-3 bg-brand-navy/95 backdrop-blur-sm text-brand-gold text-[10px] font-bold px-2.5 py-1 rounded shadow">
+                  <div className="absolute top-3 left-3 bg-[#0B132B]/90 backdrop-blur-sm text-[#FFC83D] text-[10px] font-bold px-2.5 py-1 rounded">
                     {gift.teluguTitle}
                   </div>
-                  <div className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-purple-900 text-xs font-black px-2.5 py-1 rounded shadow-md">
+                  <div className="absolute bottom-3 right-3 bg-white text-[#0B132B] font-mono text-xs font-bold px-2.5 py-1 rounded shadow-sm">
                     From {gift.price}
                   </div>
                 </div>
 
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-purple-700 transition-colors line-clamp-2">
+                    <h3 className="text-sm sm:text-base font-heading font-bold text-[#0B132B] group-hover:text-[#F04446] transition-colors line-clamp-2">
                       {gift.title}
                     </h3>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed line-clamp-3">
@@ -265,18 +263,18 @@ export default function ServicesIndexPage() {
                     </p>
                   </div>
 
-                  <div className="space-y-1 pt-2 border-t border-slate-100 text-xs">
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
-                      Price & Option Details:
+                  <div className="space-y-1 pt-2 border-t border-[#0B132B]/10 text-xs">
+                    <span className="font-mono text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                      Price &amp; Option Details:
                     </span>
                     {gift.options.slice(0, 4).map((opt, i) => (
                       <div key={i} className="text-slate-700 font-medium text-[11px] flex items-center">
-                        <span className="w-1.5 h-1.5 rounded-full bg-purple-500 mr-1.5 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#F04446] mr-1.5 shrink-0" />
                         <span className="truncate">{opt}</span>
                       </div>
                     ))}
                     {gift.options.length > 4 ? (
-                      <span className="text-[10px] text-purple-600 font-bold block pt-0.5">
+                      <span className="text-[10px] text-[#F04446] font-bold block pt-0.5">
                         +{gift.options.length - 4} more options available
                       </span>
                     ) : null}
@@ -286,7 +284,7 @@ export default function ServicesIndexPage() {
                     href={getWhatsAppLink(`Hello City Grafix, I want to order ${gift.title}. Here are my photos and requirements:`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition-colors flex items-center justify-center space-x-1.5 shadow-sm mt-2"
+                    className="w-full bg-[#F04446] hover:bg-[#D63335] text-white text-xs font-bold py-2.5 px-3 rounded-lg transition-colors flex items-center justify-center space-x-1.5 mt-2"
                   >
                     <MessageCircle className="w-3.5 h-3.5 fill-white" />
                     <span>WhatsApp Order Desk</span>
